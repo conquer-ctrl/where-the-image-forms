@@ -1,0 +1,2827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the Image Forms — The Journey of an Upside-Down Image</title>
+<meta name="description" content="Interactive 3D exhibit on Philosophy × Technology: how Ibn al-Haytham's Arabic optics crossed into Latin Europe and helped Kepler turn the camera obscura into a testable 3D model of the eye.">
+<style>
+:root{
+  --paper:#f5efe2;
+  --paper-deep:#eae0ce;
+  --card:#fffaf0;
+  --ink:#1a2628;
+  --muted:#4b5d58;
+  --rust:#923a23;
+  --rust-soft:rgba(146,58,35,.1);
+  --line:#cdc0aa;
+  --chamber:#0f1f24;
+  --chamber-elev:#15292f;
+  --chamber-border:#2a464d;
+  --chamber-text:#f5ecd9;
+  --chamber-muted:#9eb5b0;
+  --amber:#ffba63;
+  --cyan:#7ce4da;
+  --teal:#298278;
+  --serif:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+  --radius:12px;
+  --shadow:0 14px 36px rgba(15,31,36,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 14% 8%,rgba(255,250,240,.85),transparent 42%),
+    radial-gradient(circle at 86% 18%,rgba(146,58,35,.06),transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  color:var(--ink);
+  font:1rem/1.6 var(--sans);
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;line-height:1.08}
+a{color:var(--rust);text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--teal);
+  outline-offset:3px;
+}
+button[hidden],[hidden]{display:none!important}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.skip{
+  position:absolute;top:-120px;left:16px;
+  background:var(--card);color:var(--ink);
+  border:2px solid var(--rust);border-radius:6px;
+  padding:10px 14px;z-index:100;font-weight:600;
+}
+.skip:focus{top:14px}
+article[id],section[id],.sources li[id]{scroll-margin-top:86px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(15,31,36,.95);
+  backdrop-filter:blur(8px);
+  color:var(--chamber-text);
+  border-bottom:1px solid var(--chamber-border);
+}
+.top-bar{
+  min-height:66px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:10px 0;
+}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-title{font-family:var(--serif);font-size:1.28rem;letter-spacing:-.01em;color:var(--chamber-text);text-decoration:none}
+.brand-badge{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--amber);background:rgba(255,186,99,.1);
+  border:1px solid rgba(255,186,99,.32);border-radius:999px;padding:3px 10px;
+}
+.top-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top-nav a{
+  color:var(--chamber-muted);text-decoration:none;font-size:.9rem;font-weight:500;
+  transition:color .15s ease;
+}
+.top-nav a:hover{color:var(--chamber-text);text-decoration:underline}
+.nav-pill{
+  font-family:var(--mono);font-size:.76rem;color:var(--cyan);
+  background:var(--chamber-elev);border:1px solid var(--chamber-border);
+  border-radius:999px;padding:4px 11px;white-space:nowrap;
+}
+
+/* Labels & Buttons */
+.eyebrow{
+  font-family:var(--mono);font-size:.75rem;font-weight:700;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--rust);
+}
+.eyebrow-dark{color:var(--amber)}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  border-radius:8px;padding:10px 17px;font-size:.92rem;font-weight:600;
+  border:1px solid transparent;text-decoration:none;
+  transition:transform .12s ease,background .15s ease,border-color .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--rust);color:var(--card);border-color:var(--rust)}
+.btn-primary:hover{background:#782e1b}
+.btn-secondary{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn-secondary:hover{background:var(--paper-deep);border-color:var(--rust)}
+.citation{
+  display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;
+  padding:1px 5px;border-radius:4px;background:var(--rust-soft);
+  color:var(--rust);text-decoration:none;vertical-align:baseline;
+}
+.citation:hover{background:var(--rust);color:var(--card)}
+
+/* Tactile 3D Card Tilt */
+.tilt-card{
+  transform-style:preserve-3d;
+  transition:transform .22s ease,border-color .15s ease,box-shadow .22s ease;
+  will-change:transform;
+}
+
+/* Hero */
+.hero{
+  padding:42px 0 34px;
+  display:grid;grid-template-columns:1.18fr .92fr;gap:34px;align-items:center;
+}
+.hero h1{
+  font-size:clamp(2.65rem,5.2vw,4.7rem);
+  line-height:.96;letter-spacing:-.035em;margin:10px 0 18px;
+}
+.argument-box{
+  background:var(--card);border:1px solid var(--line);
+  border-left:4px solid var(--rust);border-radius:0 var(--radius) var(--radius) 0;
+  padding:16px 20px;box-shadow:var(--shadow);
+}
+.argument-label{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--rust);font-weight:700;margin-bottom:6px;
+}
+.argument-text{font-size:1.05rem;line-height:1.52;color:var(--ink)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero-meta{
+  display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;
+  font-family:var(--mono);font-size:.76rem;color:var(--muted);
+}
+
+/* Hero 3D Diorama */
+.hero-medallion{
+  background:var(--chamber);color:var(--chamber-text);
+  border:1px solid var(--chamber-border);border-radius:var(--radius);
+  padding:16px 18px 14px;box-shadow:0 22px 46px rgba(15,31,36,.24);
+  position:relative;overflow:hidden;
+  -webkit-user-select:none;user-select:none;
+}
+.medallion-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-bottom:8px;flex-wrap:wrap;
+}
+.medallion-head span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.medallion-head .tag{color:var(--cyan)}
+.medallion-head .readout{color:var(--amber)}
+#hero-3d{
+  width:100%;height:auto;aspect-ratio:420/255;display:block;
+  border-radius:8px;background:#071216;border:1px solid #203940;
+  touch-action:none;cursor:grab;
+}
+#hero-3d.dragging{cursor:grabbing}
+.medallion-foot{
+  margin-top:8px;font-size:.82rem;color:var(--chamber-muted);
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+}
+
+/* Transmission Map + 3D Relief Stage */
+.timeline{padding-top:8px}
+.map-frame{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px 14px;margin-bottom:16px;box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.map-header{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.map-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map-status{
+  font-family:var(--mono);font-size:.76rem;color:var(--ink);
+  background:var(--paper-deep);border:1px solid var(--line);
+  border-radius:999px;padding:4px 12px;
+}
+.map-3d-btn{
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+  background:var(--paper);color:var(--ink);
+  font-family:var(--mono);font-size:.73rem;font-weight:700;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.map-3d-btn:hover{border-color:var(--rust)}
+.map-3d-btn[aria-pressed=true]{
+  background:var(--chamber);color:var(--amber);border-color:var(--chamber);
+}
+.map-stage{
+  perspective:1150px;
+  padding:2px 4px 10px;
+}
+.map-svg{
+  width:100%;height:auto;display:block;border-radius:10px;
+  border:1px solid #cbbda7;background:#ede4d3;
+  transform-origin:50% 62%;
+  transition:transform .42s cubic-bezier(.22,.61,.36,1),box-shadow .42s ease;
+}
+.map-stage[data-relief=true] .map-svg{
+  transform:rotateX(14deg) scale(.985);
+  box-shadow:0 20px 30px -12px rgba(15,31,36,.26),0 5px 0 #c2b298;
+}
+.map-land{fill:#dfd3be;stroke:#b9ab94;stroke-width:1.1}
+.map-grid{stroke:rgba(75,93,88,.14);stroke-width:.8;stroke-dasharray:4 4;fill:none}
+.map-route-bg{fill:none;stroke:#b9a992;stroke-width:2.5;stroke-dasharray:6 6}
+.map-route-future{fill:none;stroke:#9eb5b0;stroke-width:1.8;stroke-dasharray:3 5}
+.map-route-active{
+  fill:none;stroke:var(--rust);stroke-width:3.4;stroke-linecap:round;
+  transition:stroke-dashoffset .55s ease;
+}
+.map-node{cursor:pointer}
+.map-node .pin-halo{
+  fill:rgba(146,58,35,.16);opacity:0;transform-box:fill-box;transform-origin:center;
+}
+.map-node[data-active=true] .pin-halo{
+  opacity:1;animation:pinPulse 2.2s ease-out infinite;
+}
+.map-node .pin-dot{
+  fill:var(--card);stroke:var(--rust);stroke-width:2.6;transition:fill .2s ease;
+}
+.map-node[data-active=true] .pin-dot{fill:var(--rust)}
+.map-node:hover .pin-dot{fill:#c2583d}
+.map-node .pin-title{
+  font-family:var(--serif);font-size:15px;font-weight:700;fill:var(--ink);
+}
+.map-node .pin-sub{
+  font-family:var(--mono);font-size:10.5px;fill:var(--muted);
+}
+.map-node[data-active=true] .pin-title{fill:var(--rust)}
+@keyframes pinPulse{
+  0%{transform:scale(.9);opacity:.75}
+  70%{transform:scale(1.85);opacity:0}
+  100%{transform:scale(1.85);opacity:0}
+}
+.route-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;
+}
+.route-chip{
+  font-family:var(--mono);font-size:.73rem;color:var(--muted);
+  background:var(--paper);border:1px solid var(--line);border-radius:6px;
+  padding:6px 9px;display:flex;align-items:center;gap:7px;text-align:left;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.route-chip:hover{background:var(--paper-deep)}
+.route-chip[data-active=true]{
+  background:var(--rust-soft);border-color:var(--rust);color:var(--ink);font-weight:700;
+}
+.route-num{
+  display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;
+  background:var(--paper-deep);color:var(--rust);font-size:.7rem;flex:none;
+}
+.route-chip[data-active=true] .route-num{background:var(--rust);color:var(--card)}
+
+/* Timeline Track */
+.track{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  position:relative;margin-bottom:14px;
+}
+.track::after{
+  content:"";position:absolute;height:2px;left:18px;right:18px;bottom:11px;
+  background:var(--line);pointer-events:none;
+}
+.tab{
+  z-index:1;text-align:left;min-height:112px;
+  padding:12px 15px 26px;border:1px solid transparent;background:rgba(255,250,240,.45);
+  border-radius:10px;position:relative;transition:background .15s ease,border-color .15s ease,transform .18s ease;
+}
+.tab::after{
+  content:"";position:absolute;bottom:6px;left:16px;width:11px;height:11px;
+  border-radius:50%;background:var(--paper);border:2px solid var(--rust);
+  transition:background .15s ease,transform .15s ease;
+}
+.tab:hover{background:var(--paper-deep);transform:translateY(-2px)}
+.tab[aria-selected=true]{
+  background:var(--card);border-color:var(--line);
+  box-shadow:0 8px 22px rgba(15,31,36,.06);
+}
+.tab[aria-selected=true]::after{background:var(--rust);transform:scale(1.18)}
+.tab-civ{
+  display:block;font-family:var(--mono);font-size:.69rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:4px;
+}
+.tab .date{display:block;font-family:var(--serif);font-size:clamp(1.38rem,2.4vw,1.95rem);color:var(--rust);line-height:1.05}
+.tab .place{display:block;color:var(--ink);font-size:.89rem;font-weight:600;margin-top:4px}
+
+/* Stage Panel */
+.stage{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1fr 1.05fr;min-height:385px;overflow:hidden;
+}
+.story{
+  padding:28px 30px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+}
+.story h2{
+  font-size:clamp(1.95rem,3.2vw,3rem);
+  letter-spacing:-.03em;margin:8px 0 12px;
+}
+.story p:not(.eyebrow){max-width:52ch;margin-top:10px}
+.story-note{
+  margin-top:12px;padding:10px 13px;border-radius:8px;
+  background:var(--paper);border:1px solid var(--line);
+  font-size:.87rem;color:var(--muted);
+}
+.story .carry{
+  padding-top:12px;border-top:1px solid var(--line);
+  color:var(--ink);font-size:.94rem;
+}
+.story .carry strong{color:var(--rust)}
+.artifact{
+  background:var(--chamber);color:var(--chamber-text);
+  border-left:1px solid var(--chamber-border);
+  padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;
+}
+.artifact-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.artifact-title{font-family:var(--mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)}
+.artifact-sub{font-size:.86rem;color:var(--chamber-muted)}
+
+/* Stop 1 Interactive Sight Lab */
+.ctrl-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill-btn{
+  border:1px solid #4c6c70;border-radius:6px;padding:6px 11px;
+  background:rgba(255,255,255,.03);color:var(--chamber-text);
+  font-size:.84rem;font-weight:500;transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.pill-btn:hover{border-color:var(--cyan);background:rgba(124,228,218,.08)}
+.pill-btn[aria-pressed=true]{
+  background:var(--chamber-text);color:var(--chamber);border-color:var(--chamber-text);font-weight:700;
+}
+.pill-btn.cam-btn[aria-pressed=true]{
+  background:rgba(124,228,218,.18);color:var(--cyan);border-color:var(--cyan);
+}
+.glare-btn{
+  border:1px solid var(--amber);border-radius:6px;padding:6px 11px;
+  background:rgba(255,186,99,.14);color:var(--amber);font-size:.84rem;font-weight:700;
+}
+.glare-btn:hover{background:var(--amber);color:var(--chamber)}
+.slider-inline{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:.76rem;color:var(--chamber-muted);
+}
+.slider-inline input[type=range]{accent-color:var(--amber);width:120px}
+.sight-svg{
+  width:100%;height:auto;display:block;
+  background:#0a161a;border:1px solid var(--chamber-border);border-radius:8px;
+}
+.sight-status{
+  padding:10px 13px;border-radius:8px;
+  background:var(--chamber-elev);border:1px solid var(--chamber-border);
+  font-size:.88rem;color:#e9e4d4;min-height:56px;
+}
+.sight-status strong{color:var(--amber)}
+
+/* Stop 2 3D Parallel Manuscript Folios */
+.parallel-grid{
+  perspective:960px;
+  display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;
+}
+.ms-card{
+  background:var(--chamber-elev);border:1px solid var(--chamber-border);
+  border-radius:8px;padding:15px 15px 16px;display:flex;flex-direction:column;gap:7px;
+  box-shadow:0 12px 24px rgba(5,12,15,.35);
+}
+.parallel-grid.folio-turn .ms-card.arabic{animation:folioTurnLeft .38s ease}
+.parallel-grid.folio-turn .ms-card.latin{animation:folioTurnRight .38s ease}
+@keyframes folioTurnLeft{
+  0%{transform:rotateY(-18deg) scale(.97);opacity:.55}
+  100%{transform:rotateY(0deg) scale(1);opacity:1}
+}
+@keyframes folioTurnRight{
+  0%{transform:rotateY(18deg) scale(.97);opacity:.55}
+  100%{transform:rotateY(0deg) scale(1);opacity:1}
+}
+.ms-lang{font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--amber)}
+.ms-card.latin .ms-lang{color:var(--cyan)}
+.ms-term{font-family:var(--serif);font-size:1.55rem;line-height:1.12;color:var(--chamber-text)}
+.ms-desc{font-size:.86rem;color:#d0dbd6;line-height:1.48}
+.ms-bridge{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:var(--amber);font-family:var(--mono);font-size:.72rem;
+}
+.ms-bridge-arrow{font-size:1.45rem;line-height:1}
+.shift-box{
+  background:rgba(255,186,99,.08);border:1px solid rgba(255,186,99,.28);
+  border-radius:8px;padding:11px 14px;font-size:.88rem;color:var(--chamber-text);
+}
+.shift-box strong{color:var(--amber)}
+
+/* Stop 3 Citation Chain */
+.chain-nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;perspective:900px}
+.chain-btn{
+  text-align:left;background:var(--chamber-elev);border:1px solid var(--chamber-border);
+  border-radius:8px;padding:10px 11px;color:var(--chamber-text);
+  transition:border-color .15s ease,background .15s ease,transform .2s ease;
+}
+.chain-btn:hover{border-color:var(--amber)}
+.chain-btn[aria-pressed=true]{
+  background:rgba(255,186,99,.12);border-color:var(--amber);
+}
+.chain-step{display:block;font-family:var(--mono);font-size:.69rem;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
+.chain-work{display:block;font-family:var(--serif);font-size:1.05rem;margin-top:3px;color:var(--chamber-text)}
+.chain-detail{
+  background:var(--chamber-elev);border:1px solid var(--chamber-border);
+  border-radius:8px;padding:14px 16px;display:grid;gap:10px;
+}
+.chain-row{display:grid;grid-template-columns:118px 1fr;gap:10px;font-size:.88rem}
+.chain-row dt{font-family:var(--mono);font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);padding-top:2px}
+.chain-row dd{margin:0;color:#e5ece9}
+.chain-row.puzzle dt{color:var(--amber)}
+
+/* Stop 4 Full-Width 3D Optical Darkroom Lab */
+.stage-lab{grid-template-columns:1fr}
+.kepler-header{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:26px;
+  padding:28px 30px 24px;border-bottom:1px solid var(--line);align-items:center;
+}
+.kepler-header h2{font-size:clamp(2rem,3.3vw,3.1rem);letter-spacing:-.03em;margin:8px 0 12px}
+.analogy-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.analogy-pair{
+  background:var(--paper);border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;
+}
+.analogy-pair .cam{display:block;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--muted)}
+.analogy-pair .eye{display:block;font-family:var(--serif);font-size:1.12rem;color:var(--rust);margin-top:2px}
+.lab-shell{
+  background:var(--chamber);color:var(--chamber-text);
+  padding:22px 26px 24px;display:grid;gap:14px;
+}
+.lab-toolbar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.cam-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 13px;border-radius:8px;
+  background:rgba(255,255,255,.03);border:1px solid var(--chamber-border);
+}
+.cam-bar-label{
+  font-family:var(--mono);font-size:.73rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);
+}
+.cam-readout{
+  font-family:var(--mono);font-size:.75rem;color:var(--amber);margin-left:auto;
+}
+.lab-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trace{
+  background:var(--amber);color:var(--chamber);border:1px solid var(--amber);
+  border-radius:7px;padding:8px 15px;font-weight:700;font-size:.9rem;
+  transition:background .15s ease;
+}
+.trace:hover{background:#ffd08f}
+.lab-reset{
+  background:transparent;color:var(--chamber-muted);border:1px solid var(--chamber-border);
+  border-radius:7px;padding:8px 12px;font-size:.86rem;
+}
+.lab-reset:hover{color:var(--chamber-text);border-color:var(--cyan)}
+.lab-bench{
+  display:grid;grid-template-columns:1fr 245px;gap:16px;align-items:stretch;
+}
+.canvas-wrap{
+  background:radial-gradient(circle at 50% 45%,#0f2228,#071115);
+  border:1px solid var(--chamber-border);border-radius:10px;
+  padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;
+  -webkit-user-select:none;user-select:none;
+}
+#lab-canvas{
+  width:100%;height:auto;aspect-ratio:760/355;display:block;
+  border-radius:6px;touch-action:none;cursor:grab;
+}
+#lab-canvas.is-both{aspect-ratio:760/465}
+#lab-canvas.dragging{cursor:grabbing}
+.canvas-hint{
+  font-family:var(--mono);font-size:.74rem;color:var(--chamber-muted);
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.screen-preview{
+  background:#091519;border:1px solid var(--chamber-border);border-radius:10px;
+  padding:12px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.preview-head{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);
+}
+#preview-canvas{
+  width:100%;height:auto;aspect-ratio:220/210;display:block;
+  background:#060f12;border:1px solid #1f3940;border-radius:8px;
+}
+.telemetry{
+  display:grid;gap:5px;font-family:var(--mono);font-size:.75rem;color:var(--chamber-muted);
+  border-top:1px solid var(--chamber-border);padding-top:8px;
+}
+.telemetry div{display:flex;justify-content:space-between;gap:8px}
+.telemetry strong{color:var(--amber)}
+.slider-deck{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.slider-card{
+  background:var(--chamber-elev);border:1px solid var(--chamber-border);
+  border-radius:8px;padding:10px 12px;display:grid;gap:6px;
+  transition:opacity .15s ease;
+}
+.slider-card.is-disabled{opacity:.44}
+.slider-top{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:.74rem;
+}
+.slider-top label{color:var(--chamber-text);font-weight:600}
+.slider-top output{color:var(--amber)}
+.slider-card input[type=range]{width:100%;accent-color:var(--amber);margin:2px 0}
+.slider-note{font-size:.75rem;color:var(--chamber-muted);line-height:1.35}
+.lab-status-row{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 14px;border-radius:8px;background:var(--chamber-elev);
+  border:1px solid var(--chamber-border);
+}
+.result{min-height:1.45rem;color:var(--amber);font-weight:600;font-size:.93rem}
+.boundary-panel{
+  background:rgba(255,255,255,.03);border:1px solid var(--chamber-border);
+  border-radius:8px;padding:13px 16px;display:grid;gap:10px;
+}
+.boundary-copy{font-size:.9rem;color:#dfebe6;line-height:1.52}
+.boundary-copy strong{color:var(--cyan)}
+
+/* Pager */
+.actions{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:14px;
+}
+.pager{
+  border:1px solid var(--rust);border-radius:7px;padding:8px 16px;
+  background:var(--card);color:var(--rust);font-weight:600;
+}
+.pager:hover:not(:disabled){background:var(--paper-deep)}
+.pager:disabled{opacity:.38;cursor:default}
+.progress{font-family:var(--mono);font-size:.84rem;color:var(--muted)}
+
+/* Mutual Learning Matrix */
+.after{
+  margin-top:46px;padding-top:34px;border-top:1px solid var(--line);
+}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.section-head h2{font-size:clamp(1.9rem,3.6vw,3.1rem);letter-spacing:-.03em;margin-top:6px}
+.section-head p.intro{max-width:46ch;color:var(--muted);font-size:.96rem}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:1000px}
+.ml-card{
+  text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;gap:8px;
+  box-shadow:0 6px 18px rgba(15,31,36,.04);
+}
+.ml-card:hover{border-color:var(--rust)}
+.ml-card[aria-pressed=true]{
+  border-color:var(--rust);border-width:2px;
+  box-shadow:0 14px 28px rgba(146,58,35,.14);
+}
+.ml-num{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);font-weight:700}
+.ml-card h3{font-size:1.5rem;color:var(--ink)}
+.ml-q{font-size:.85rem;color:var(--muted);font-style:italic}
+.ml-ev{font-size:.93rem;color:var(--ink);line-height:1.5}
+.ml-spotlight{
+  margin-top:14px;background:var(--paper-deep);border:1px solid var(--line);
+  border-left:4px solid var(--rust);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:.93rem;
+}
+.verdict-grid{
+  margin-top:16px;display:grid;grid-template-columns:1.15fr .85fr;gap:14px;
+}
+.verdict-box{
+  background:var(--chamber);color:var(--chamber-text);
+  border:1px solid var(--chamber-border);border-radius:var(--radius);padding:18px 20px;
+}
+.verdict-box h3{font-size:1.45rem;color:var(--amber);margin:6px 0 8px}
+.verdict-box p{font-size:.93rem;color:#dbe4de}
+.limit-box{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px 20px;
+}
+.limit-box h3{font-size:1.45rem;color:var(--ink);margin:6px 0 8px}
+.limit-box p{font-size:.93rem;color:var(--muted)}
+
+/* Sources */
+.sources{
+  margin-top:46px;padding:30px 0 54px;border-top:1px solid var(--line);
+}
+.sources h2{font-size:clamp(1.9rem,3.4vw,2.9rem);letter-spacing:-.03em;margin:6px 0 18px}
+.sources-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
+.source-group h3{font-size:1.35rem;margin-bottom:10px;color:var(--rust)}
+.sources ol{padding-left:1.35rem;margin:0}
+.sources li{
+  margin:9px 0;padding:8px 10px;border-radius:7px;
+  transition:background .35s ease;
+}
+.sources li.flash{background:rgba(255,186,99,.32)}
+.source-note{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
+footer{
+  border-top:1px solid var(--line);padding:18px 0 28px;
+  font-size:.84rem;color:var(--muted);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:28px}
+  .stage{grid-template-columns:1fr}
+  .artifact{border-left:0;border-top:1px solid var(--chamber-border)}
+  .kepler-header{grid-template-columns:1fr}
+  .lab-bench{grid-template-columns:1fr}
+  .slider-deck{grid-template-columns:repeat(2,1fr)}
+  .verdict-grid,.sources-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .site-header{position:static}
+  article[id],section[id],.sources li[id]{scroll-margin-top:16px}
+  .wrap{width:calc(100% - 28px)}
+  .top-nav{gap:10px}
+  .map-stage[data-relief=true] .map-svg{transform:none;box-shadow:none}
+  .route-strip{grid-template-columns:repeat(2,1fr)}
+  .track{grid-template-columns:repeat(2,1fr);gap:8px}
+  .track::after,.tab::after{display:none}
+  .tab{min-height:84px;padding:10px 12px;border:1px solid var(--line)}
+  .tab[aria-selected=true]{border-color:var(--rust)}
+  .parallel-grid{grid-template-columns:1fr}
+  .ms-bridge{flex-direction:row;padding:4px 0}
+  .chain-nodes,.ml-grid{grid-template-columns:1fr}
+  .chain-row{grid-template-columns:1fr;gap:3px}
+  .slider-deck,.analogy-grid{grid-template-columns:1fr}
+  .story,.artifact,.kepler-header,.lab-shell{padding:18px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .map-node[data-active=true] .pin-halo{animation:none}
+  .map-route-active,.map-svg,.tilt-card{transition:none}
+  .map-stage[data-relief=true] .map-svg{transform:none;box-shadow:none}
+  .parallel-grid.folio-turn .ms-card{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#timeline">Skip to the interactive timeline</a>
+
+<header class="site-header">
+  <div class="wrap top-bar">
+    <div class="brand">
+      <a class="brand-title" href="#">Where the Image Forms</a>
+      <span class="brand-badge">Philosophy × Technology · 3D</span>
+    </div>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#timeline">Journey</a>
+      <a href="#kepler" id="nav-lab-link">1604 3D Optical Lab</a>
+      <a href="#learning">Mutual Learning</a>
+      <a href="#sources">Sources</a>
+      <span id="nav-progress" class="nav-pill" aria-live="polite">01 / 04</span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">Philosophy × Technological Dimension · 3D Interactive Exhibit</p>
+      <h1 id="hero-title">The Journey of an<br>Upside-Down Image</h1>
+      <div class="argument-box tilt-card">
+        <p class="argument-label">Core Argument</p>
+        <p class="argument-text">An Arabic theory of sight helped researchers in Europe use the camera obscura as a model to test how the eye forms an image — turning a philosophical question about vision into a testable physical mechanism.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#timeline" id="btn-start-cairo">Start in Cairo (11th c.)</a>
+        <a class="btn btn-secondary" href="#kepler" id="btn-jump-lab">Launch 3D Optical Lab</a>
+      </div>
+      <div class="hero-meta">
+        <span>3D Volumetric Ray Engine</span>
+        <span>·</span>
+        <span>4 Historical Stops (11th c. – 1604)</span>
+        <span>·</span>
+        <span>Offline Self-Contained</span>
+      </div>
+    </div>
+
+    <figure class="hero-medallion" aria-label="Interactive 3D camera obscura diorama">
+      <figcaption class="medallion-head">
+        <span class="tag">3D Camera Obscura Diorama</span>
+        <span class="readout" id="hero-readout">3D Orbit · Yaw -22° · Inverted</span>
+      </figcaption>
+      <canvas id="hero-3d" width="420" height="255" role="img" aria-label="Interactive 3D perspective camera obscura box showing volumetric amber and cyan light cones crossing a pinhole to form an inverted candle image on the rear screen."></canvas>
+      <div class="medallion-foot">
+        <span>Drag to orbit the 3D darkroom box in perspective and inspect the crossing light cones.</span>
+      </div>
+    </figure>
+  </section>
+
+  <section id="timeline" class="timeline" aria-label="Four stops in the history of sight">
+    <figure class="map-frame">
+      <div class="map-header">
+        <span class="eyebrow">Cross-Civilizational Transmission Map · 11th Century to 1604</span>
+        <div class="map-controls">
+          <button type="button" class="map-3d-btn" id="map-3d-toggle" aria-pressed="true">3D Relief View</button>
+          <span class="map-status" id="route-legend">Stage 1 / 4 · Greek geometry → Arabic empirical optics</span>
+        </div>
+      </div>
+      <div class="map-stage" id="map-stage" data-relief="true">
+        <svg class="map-svg" viewBox="0 0 960 265" role="img" aria-label="Interactive route map from Cairo in the 11th century through Latin translation around 1200 and Witelo in the 13th century to Kepler in 1604.">
+          <path class="map-grid" d="M0 65H960 M0 135H960 M0 205H960 M160 0V265 M360 0V265 M560 0V265 M760 0V265"/>
+          <path class="map-land" d="M125 98 L168 78 L235 80 L275 62 L352 42 L430 22 L530 18 L635 28 L720 42 L755 76 L705 112 L630 116 L595 142 L535 130 L495 152 L535 182 L515 196 L470 158 L445 128 L390 120 L345 136 L295 128 L255 152 L175 154 L132 132 Z"/>
+          <path class="map-land" d="M625 140 L745 130 L850 142 L880 184 L810 218 L770 210 L745 178 L635 176 Z"/>
+          <path class="map-land" d="M130 198 L245 186 L360 195 L475 206 L585 212 L715 215 L815 222 L835 265 L125 265 Z"/>
+          <g transform="translate(64,218)" stroke="#7c6d58" fill="none" stroke-width="1.2">
+            <circle cx="0" cy="0" r="22" opacity=".45"/>
+            <path d="M0 -24 V24 M-24 0 H24"/>
+            <polygon points="0,-20 4,-4 0,-8 -4,-4" fill="#923a23" stroke="none"/>
+            <text x="0" y="-27" text-anchor="middle" fill="#4b5d58" stroke="none" font-family="monospace" font-size="9">N</text>
+          </g>
+          <text x="415" y="178" text-anchor="middle" fill="#7c6d58" font-family="Georgia,serif" font-style="italic" font-size="13" opacity=".75">Mediterranean Sea</text>
+
+          <path id="map-route-bg" class="map-route-bg" d="M725 222 C600 220, 440 205, 345 146 C375 102, 475 106, 540 82 C580 68, 610 56, 650 56"/>
+          <path class="map-route-future" d="M650 56 C700 56, 745 68, 788 90"/>
+          <text x="794" y="87" fill="#4b5d58" font-family="monospace" font-size="10">1619–1637</text>
+          <text x="794" y="100" fill="#4b5d58" font-family="monospace" font-size="10">Scheiner &amp; Descartes</text>
+          <path id="map-route-active" class="map-route-active" d="M725 222 C600 220, 440 205, 345 146 C375 102, 475 106, 540 82 C580 68, 610 56, 650 56"/>
+
+          <g class="map-node" data-stop="0" data-active="true" role="button" tabindex="0" aria-label="Select stop 1: Cairo, 11th century">
+            <circle class="pin-halo" cx="725" cy="222" r="15"/>
+            <circle class="pin-dot" cx="725" cy="222" r="7.5"/>
+            <text class="pin-title" x="725" y="203" text-anchor="middle">Cairo</text>
+            <text class="pin-sub" x="725" y="245" text-anchor="middle">11th c. · Ibn al-Haytham</text>
+          </g>
+
+          <g class="map-node" data-stop="1" data-active="false" role="button" tabindex="0" aria-label="Select stop 2: Arabic to Latin translation around 1200">
+            <circle class="pin-halo" cx="345" cy="146" r="15"/>
+            <circle class="pin-dot" cx="345" cy="146" r="7.5"/>
+            <text class="pin-title" x="284" y="138" text-anchor="end">Latin Translation</text>
+            <text class="pin-sub" x="284" y="153" text-anchor="end">c. 1200 · De aspectibus</text>
+          </g>
+
+          <g class="map-node" data-stop="2" data-active="false" role="button" tabindex="0" aria-label="Select stop 3: Witelo's Perspectiva, 13th century">
+            <circle class="pin-halo" cx="540" cy="82" r="15"/>
+            <circle class="pin-dot" cx="540" cy="82" r="7.5"/>
+            <text class="pin-title" x="526" y="65" text-anchor="end">Latin Europe</text>
+            <text class="pin-sub" x="526" y="80" text-anchor="end">13th c. · Witelo</text>
+          </g>
+
+          <g class="map-node" data-stop="3" data-active="false" role="button" tabindex="0" aria-label="Select stop 4: Kepler models the eye in 1604">
+            <circle class="pin-halo" cx="650" cy="56" r="15"/>
+            <circle class="pin-dot" cx="650" cy="56" r="7.5"/>
+            <text class="pin-title" x="665" y="47" text-anchor="start">Dresden / Central Europe</text>
+            <text class="pin-sub" x="665" y="62" text-anchor="start">1604 · Kepler's Optics</text>
+          </g>
+        </svg>
+      </div>
+      <div class="route-strip" aria-hidden="true">
+        <button type="button" class="route-chip" data-chip="0" data-active="true"><span class="route-num">1</span>Cairo · Incoming light</button>
+        <button type="button" class="route-chip" data-chip="1" data-active="false"><span class="route-num">2</span>c. 1200 · Latin translation</button>
+        <button type="button" class="route-chip" data-chip="2" data-active="false"><span class="route-num">3</span>13th c. · Perspectiva</button>
+        <button type="button" class="route-chip" data-chip="3" data-active="false"><span class="route-num">4</span>1604 · 3D Eye model</button>
+      </div>
+    </figure>
+
+    <div class="track" role="tablist" aria-label="Choose a historical stop">
+      <button id="tab-cairo" class="tab" role="tab" type="button" aria-controls="cairo" aria-selected="true">
+        <span class="tab-civ">Islamic World</span>
+        <span class="date">11th century</span>
+        <span class="place">Ibn al-Haytham in Cairo</span>
+      </button>
+      <button id="tab-translation" class="tab" role="tab" type="button" aria-controls="translation" aria-selected="false" tabindex="-1">
+        <span class="tab-civ">Cross-Cultural Bridge</span>
+        <span class="date">Around 1200</span>
+        <span class="place">The Latin translation</span>
+      </button>
+      <button id="tab-witelo" class="tab" role="tab" type="button" aria-controls="witelo" aria-selected="false" tabindex="-1">
+        <span class="tab-civ">Medieval Latin Europe</span>
+        <span class="date">13th century</span>
+        <span class="place">Witelo’s Perspectiva</span>
+      </button>
+      <button id="tab-kepler" class="tab" role="tab" type="button" aria-controls="kepler" aria-selected="false" tabindex="-1">
+        <span class="tab-civ">Early Modern Europe</span>
+        <span class="date">1604</span>
+        <span class="place">Kepler 3D eye lab</span>
+      </button>
+    </div>
+
+    <!-- STOP 1: CAIRO -->
+    <article id="cairo" class="stage" role="tabpanel" aria-labelledby="tab-cairo" tabindex="0">
+      <div class="story">
+        <div>
+          <p class="eyebrow">Cairo, 11th century · Islamic World</p>
+          <h2>Which way does light travel?</h2>
+          <p>In the Greek optical tradition, Ptolemy described visual rays going <em>out</em> from the eye to touch objects. In his <cite>Book of Optics</cite> (<cite>Kitāb al-Manāẓir</cite>), Ibn al-Haytham kept the mathematical rigor of ray geometry, yet reversed the physical direction: light travels from illuminated objects <em>into</em> the eye.</p>
+          <p>By arguing that strong light produces physical effects like pain or dazzling on the organ of sight, he grounded vision in physical light rather than an invisible emanation from the observer.</p>
+          <div class="story-note">
+            <strong>Historical precision:</strong> In a separate Arabic treatise, <cite>On the Shape of the Eclipse</cite> <a class="citation" href="#raynaud">[5]</a>, Ibn al-Haytham also studied narrow-aperture projections; the documented transmission into Latin Europe ran through his <cite>Book of Optics</cite> <a class="citation" href="#smith">[1]</a>.
+          </div>
+        </div>
+        <p class="carry"><strong>What moves forward?</strong> An incoming-light geometry of sight that treats vision as beginning with physical rays entering the eye. <a class="citation" href="#smith">[1]</a> <a class="citation" href="#raynaud">[5]</a></p>
+      </div>
+
+      <figure class="artifact">
+        <div class="artifact-head">
+          <span class="artifact-title">Interactive Experiment · Direction of Sight</span>
+          <span class="artifact-sub">Test Ptolemy vs. Ibn al-Haytham</span>
+        </div>
+        <div class="ctrl-row" role="group" aria-label="Sight direction theory">
+          <button type="button" class="pill-btn" data-sight="ptolemy" aria-pressed="true">Ptolemy: Visual Rays Out</button>
+          <button type="button" class="pill-btn" data-sight="alhazen" aria-pressed="false">Ibn al-Haytham: Light Enters Eye</button>
+        </div>
+        <div class="ctrl-row">
+          <button type="button" class="glare-btn" id="glare-btn">Run Bright Glare Test</button>
+          <label class="slider-inline" for="cairo-candle-height">
+            Flame Height
+            <input id="cairo-candle-height" type="range" min="36" max="110" value="62">
+          </label>
+        </div>
+        <svg id="sight-svg" class="sight-svg" viewBox="0 0 540 220" role="img" aria-label="Comparison of rays leaving the eye versus light rays entering the eye from a realistic candle.">
+          <defs>
+            <marker id="arrow-out" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="#9eb5b0"/>
+            </marker>
+            <marker id="arrow-in-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="#ffba63"/>
+            </marker>
+            <marker id="arrow-in-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="#7ce4da"/>
+            </marker>
+            <linearGradient id="cairo-wax-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9e9079"/>
+              <stop offset="42%" stop-color="#f5ecd8"/>
+              <stop offset="100%" stop-color="#b5a58c"/>
+            </linearGradient>
+            <linearGradient id="cairo-wax-sss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffb14e" stop-opacity="0.72"/>
+              <stop offset="45%" stop-color="#ff8c2e" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#ff8c2e" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="cairo-brass-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#875d24"/>
+              <stop offset="45%" stop-color="#e4b868"/>
+              <stop offset="100%" stop-color="#6e4a1b"/>
+            </linearGradient>
+            <radialGradient id="cairo-flame-halo">
+              <stop offset="0%" stop-color="#ffe6a3" stop-opacity="0.58"/>
+              <stop offset="45%" stop-color="#ff9432" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#ff5e1a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="cairo-flame-outer" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#ff7a22"/>
+              <stop offset="60%" stop-color="#ffba52"/>
+              <stop offset="100%" stop-color="#ff6a18"/>
+            </linearGradient>
+            <linearGradient id="cairo-flame-inner" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#ffd56b"/>
+              <stop offset="70%" stop-color="#fff2b8"/>
+              <stop offset="100%" stop-color="#ffb845"/>
+            </linearGradient>
+            <radialGradient id="cairo-blue-base">
+              <stop offset="0%" stop-color="#6eb4ff" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#356fe0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="cairo-glare-grad">
+              <stop offset="0%" stop-color="#fff9e2" stop-opacity="0.95"/>
+              <stop offset="35%" stop-color="#ffba63" stop-opacity="0.65"/>
+              <stop offset="70%" stop-color="#ff7b24" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#ff5a14" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <text x="86" y="26" text-anchor="middle" fill="#9eb5b0" font-family="monospace" font-size="11">EYE</text>
+          <text x="454" y="26" text-anchor="middle" fill="#9eb5b0" font-family="monospace" font-size="11">ILLUMINATED OBJECT</text>
+          <path d="M52 110 Q90 66 132 110 Q90 154 52 110 Z" fill="#15292f" stroke="#7ce4da" stroke-width="2"/>
+          <ellipse cx="114" cy="110" rx="7" ry="18" fill="rgba(124,228,218,.22)" stroke="#7ce4da" stroke-width="1.6"/>
+          <circle id="eye-core" cx="92" cy="110" r="9" fill="#091519" stroke="#ffba63" stroke-width="1.5"/>
+
+          <g id="rays-ptolemy">
+            <line id="pt-ray-1" x1="126" y1="104" x2="436" y2="62" stroke="#9eb5b0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-out)"/>
+            <line id="pt-ray-2" x1="126" y1="110" x2="436" y2="110" stroke="#9eb5b0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-out)"/>
+            <line id="pt-ray-3" x1="126" y1="116" x2="436" y2="156" stroke="#9eb5b0" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-out)"/>
+            <text x="282" y="196" text-anchor="middle" fill="#9eb5b0" font-family="monospace" font-size="11">EXTRAMISSION: EYE → OBJECT</text>
+          </g>
+
+          <g id="rays-alhazen" hidden>
+            <line id="al-ray-top" x1="444" y1="62" x2="128" y2="106" stroke="#ffba63" stroke-width="2.7" marker-end="url(#arrow-in-amber)"/>
+            <line id="al-ray-mid" x1="444" y1="108" x2="128" y2="110" stroke="#ffba63" stroke-width="2.1" opacity=".7" marker-end="url(#arrow-in-amber)"/>
+            <line id="al-ray-bot" x1="444" y1="156" x2="128" y2="114" stroke="#7ce4da" stroke-width="2.5" marker-end="url(#arrow-in-cyan)"/>
+            <circle id="pulse-amber" cx="444" cy="62" r="5" fill="#fff3d6"/>
+            <circle id="pulse-cyan" cx="444" cy="156" r="4.5" fill="#d7fffb"/>
+            <text x="282" y="196" text-anchor="middle" fill="#ffba63" font-family="monospace" font-size="11">INTROMISSION: OBJECT → EYE</text>
+          </g>
+
+          <circle id="glare-halo" cx="454" cy="62" r="54" fill="url(#cairo-glare-grad)" opacity="0"/>
+          <!-- Brass candlestick holder -->
+          <rect x="449" y="158" width="10" height="8" rx="2" fill="url(#cairo-brass-grad)"/>
+          <ellipse cx="454" cy="167" rx="16" ry="4.5" fill="url(#cairo-brass-grad)" stroke="#f0ca81" stroke-width="0.8"/>
+          <!-- Beeswax candle body with warm subsurface scattering -->
+          <rect id="cairo-candle-rect" x="447.5" y="75" width="13" height="83" rx="3" fill="url(#cairo-wax-grad)"/>
+          <rect id="cairo-candle-sss" x="447.5" y="75" width="13" height="36" rx="3" fill="url(#cairo-wax-sss)"/>
+          <ellipse id="cairo-candle-rim" cx="454" cy="75" rx="6.5" ry="2.2" fill="#fff2d6"/>
+          <circle cx="454" cy="158" r="4.5" fill="#7ce4da"/>
+          <!-- Multi-layer realistic SVG flame group -->
+          <g id="cairo-flame-group" transform="translate(454, 62)">
+            <circle cx="0" cy="4" r="30" fill="url(#cairo-flame-halo)"/>
+            <path d="M0 13 C-8 12 -9.5 1 0 -10 C9.5 1 8 12 0 13 Z" fill="url(#cairo-flame-outer)"/>
+            <path d="M0 11.5 C-5 10.5 -5.5 2 0 -5.5 C5.5 2 5 10.5 0 11.5 Z" fill="url(#cairo-flame-inner)"/>
+            <ellipse cx="0" cy="6.5" rx="2.6" ry="4.5" fill="#ffffff" opacity="0.92"/>
+            <ellipse cx="0" cy="11.5" rx="5.2" ry="3.2" fill="url(#cairo-blue-base)"/>
+            <path d="M0 14 Q0.8 11 0 8.5" stroke="#241c17" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <circle cx="0" cy="8.5" r="1.2" fill="#ff7c24"/>
+          </g>
+        </svg>
+        <div class="sight-status" id="sight-status" role="status" aria-live="polite">
+          <strong>Ptolemy's account:</strong> Visual rays issue outward from the eye like probes. Try clicking <em>Run Bright Glare Test</em> to test this claim.
+        </div>
+      </figure>
+    </article>
+
+    <!-- STOP 2: TRANSLATION -->
+    <article id="translation" class="stage" role="tabpanel" aria-labelledby="tab-translation" tabindex="0" hidden>
+      <div class="story">
+        <div>
+          <p class="eyebrow">Arabic to Latin, around 1200 · Cross-Cultural Bridge</p>
+          <h2>The book finds new readers</h2>
+          <p>Around 1200, a Latin translation made Ibn al-Haytham’s Arabic treatise available across Latin Europe, circulating under the title <cite>De aspectibus</cite> <a class="citation" href="#survey">[2]</a>.</p>
+          <p>As our Silk Road lectures emphasize, ideas travel only when scholars actively translate, preserve, and teach them across linguistic borders <a class="citation" href="#silk-road">[7]</a>. Here, voluntary scholarly selection turned an Arabic masterpiece into a foundational European textbook.</p>
+        </div>
+        <p class="carry"><strong>What moves forward?</strong> A translated treatise that European scholars can read, cite, teach in universities, and build upon. <a class="citation" href="#survey">[2]</a></p>
+      </div>
+
+      <figure class="artifact">
+        <div class="artifact-head">
+          <span class="artifact-title">3D Parallel Folios · One Work Across Languages</span>
+          <span class="artifact-sub">Inspect what crossed from Arabic into Latin</span>
+        </div>
+        <div class="ctrl-row" role="group" aria-label="Translation bridge layers">
+          <button type="button" class="pill-btn" data-bridge="0" aria-pressed="true">01 Title &amp; Text</button>
+          <button type="button" class="pill-btn" data-bridge="1" aria-pressed="false">02 The Authority</button>
+          <button type="button" class="pill-btn" data-bridge="2" aria-pressed="false">03 Ray Geometry</button>
+        </div>
+        <div class="parallel-grid" id="parallel-grid">
+          <div class="ms-card arabic tilt-card">
+            <span class="ms-lang" id="ms-ar-label">Arabic Original · 11th c.</span>
+            <p class="ms-term" id="ms-ar-term">Kitāb al-Manāẓir</p>
+            <p class="ms-desc" id="ms-ar-desc">Ibn al-Haytham’s seven-book optical treatise combining geometry, anatomy, and physical light experiments in Cairo.</p>
+          </div>
+          <div class="ms-bridge" aria-hidden="true">
+            <span class="ms-bridge-arrow">⇄</span>
+            <span>c. 1200</span>
+          </div>
+          <div class="ms-card latin tilt-card">
+            <span class="ms-lang" id="ms-la-label">Latin Codex · c. 1200</span>
+            <p class="ms-term" id="ms-la-term">De aspectibus</p>
+            <p class="ms-desc" id="ms-la-desc">The Latin translation circulating through European libraries and universities as the standard reference on vision.</p>
+          </div>
+        </div>
+        <div class="shift-box" id="ms-shift-box">
+          <strong>What this shift enabled:</strong> Translating <cite>Kitāb al-Manāẓir</cite> into Latin gave European readers direct access to incoming-light proofs rather than relying solely on Greek extramission texts.
+        </div>
+      </figure>
+    </article>
+
+    <!-- STOP 3: WITELO -->
+    <article id="witelo" class="stage" role="tabpanel" aria-labelledby="tab-witelo" tabindex="0" hidden>
+      <div class="story">
+        <div>
+          <p class="eyebrow">Latin Europe, 13th century · Medieval Perspectiva</p>
+          <h2>Witelo builds on the translation</h2>
+          <p>In the 13th century, Witelo drew extensively on the Arabic optical tradition to compose his influential <cite>Perspectiva</cite> <a class="citation" href="#survey">[2]</a>.</p>
+          <p>More than three hundred years later, Johannes Kepler anchored his own breakthrough directly in this lineage, titling his 1604 treatise <cite>A Supplement to Witelo</cite> (<cite>Ad Vitellionem paralipomena</cite>) <a class="citation" href="#survey">[2]</a> <a class="citation" href="#dupre">[3]</a>.</p>
+        </div>
+        <p class="carry"><strong>What moves forward?</strong> A centuries-long textual bridge linking medieval Arabic-Latin optics to Kepler’s 1604 investigation. <a class="citation" href="#survey">[2]</a></p>
+      </div>
+
+      <figure class="artifact">
+        <div class="artifact-head">
+          <span class="artifact-title">The 500-Year Citation Chain &amp; Inversion Puzzle</span>
+          <span class="artifact-sub">Click each stage in the intellectual lineage</span>
+        </div>
+        <div class="chain-nodes" role="group" aria-label="Historical lineage stages">
+          <button type="button" class="chain-btn tilt-card" data-chain="0" aria-pressed="true">
+            <span class="chain-step">11th c. / c. 1200</span>
+            <span class="chain-work">De aspectibus</span>
+          </button>
+          <button type="button" class="chain-btn tilt-card" data-chain="1" aria-pressed="false">
+            <span class="chain-step">13th century</span>
+            <span class="chain-work">Witelo · Perspectiva</span>
+          </button>
+          <button type="button" class="chain-btn tilt-card" data-chain="2" aria-pressed="false">
+            <span class="chain-step">1604</span>
+            <span class="chain-work">Supplement to Witelo</span>
+          </button>
+        </div>
+        <dl class="chain-detail" id="chain-detail">
+          <div class="chain-row">
+            <dt>Inherited</dt>
+            <dd id="ch-inherited">Greek ray geometry paired with physical light traveling from every point on an object toward the eye.</dd>
+          </div>
+          <div class="chain-row puzzle">
+            <dt>Open Puzzle</dt>
+            <dd id="ch-puzzle">To prevent an upside-down image inside the eye, Alhazen suggested selecting only perpendicular rays at the front crystalline lens so rays would not cross.</dd>
+          </div>
+          <div class="chain-row">
+            <dt>Passed Forward</dt>
+            <dd id="ch-forward">A rigorous geometric framework for refraction and ray paths waiting for a physical camera obscura test.</dd>
+          </div>
+        </dl>
+      </figure>
+    </article>
+
+    <!-- STOP 4: KEPLER 3D OPTICAL LAB -->
+    <article id="kepler" class="stage stage-lab" role="tabpanel" aria-labelledby="tab-kepler" tabindex="0" hidden>
+      <div class="kepler-header">
+        <div>
+          <p class="eyebrow">Early modern Europe, 1604 · 3D Camera Obscura Model</p>
+          <h2>The eye has a screen of its own</h2>
+          <p>In Dresden, Kepler observed a lens project a picture inside a darkened room <a class="citation" href="#dupre">[3]</a>. Using ray geometry inherited from the <cite>Perspectiva</cite> tradition, he broke with medieval reluctance to let rays cross: refraction through the eye’s lens casts a real, upside-down picture onto the curved 3D retina at the back of the eye.</p>
+          <p style="margin-top:10px;color:var(--muted)">Drag inside the 3D optical bench below to orbit around the darkroom box and eyeball, switch camera presets, adjust aperture or focus, and trace the amber ray.</p>
+        </div>
+        <div class="analogy-grid" aria-label="Camera obscura to eye structural analogy">
+          <div class="analogy-pair">
+            <span class="cam">Camera Obscura</span>
+            <span class="eye">Darkened Room ↔ Eyeball</span>
+          </div>
+          <div class="analogy-pair">
+            <span class="cam">Opening</span>
+            <span class="eye">Aperture ↔ Pupil</span>
+          </div>
+          <div class="analogy-pair">
+            <span class="cam">Refracting Element</span>
+            <span class="eye">Glass Lens ↔ Eye Lens</span>
+          </div>
+          <div class="analogy-pair">
+            <span class="cam">Projection Surface</span>
+            <span class="eye">Rear Screen ↔ Retina</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-shell">
+        <div class="lab-toolbar">
+          <div class="ctrl-row" role="group" aria-label="Optical setup">
+            <button type="button" class="pill-btn" data-model="pin" aria-pressed="true">Pinhole camera</button>
+            <button type="button" class="pill-btn" data-model="eye" aria-pressed="false">Kepler’s eye lens</button>
+            <button type="button" class="pill-btn" data-model="both" aria-pressed="false">Compare both</button>
+          </div>
+          <div class="lab-actions">
+            <button class="trace" type="button">Trace the amber ray</button>
+            <button class="lab-reset" type="button" id="lab-reset">Reset bench</button>
+          </div>
+        </div>
+
+        <div class="cam-bar">
+          <span class="cam-bar-label">3D Camera</span>
+          <div class="ctrl-row" role="group" aria-label="3D camera presets">
+            <button type="button" class="pill-btn cam-btn" data-cam="iso" aria-pressed="true">3D Perspective</button>
+            <button type="button" class="pill-btn cam-btn" data-cam="side" aria-pressed="false">Side Blueprint</button>
+            <button type="button" class="pill-btn cam-btn" data-cam="behind" aria-pressed="false">Behind Retina</button>
+            <button type="button" class="pill-btn cam-btn" id="btn-auto-orbit" aria-pressed="false">Auto-Orbit</button>
+          </div>
+          <span class="cam-readout" id="cam-readout">Yaw -26° · Pitch +15°</span>
+        </div>
+
+        <div class="lab-bench">
+          <div class="canvas-wrap">
+            <canvas id="lab-canvas" aria-label="Interactive 3D ray-tracing chamber comparing the pinhole camera obscura and Kepler's eye lens model."></canvas>
+            <div class="canvas-hint">
+              <span>Drag inside the chamber to orbit in 3D · Sliders control distance, flame, aperture &amp; focus.</span>
+              <span id="bench-mode-note">3D volumetric pinhole cone</span>
+            </div>
+          </div>
+
+          <aside class="screen-preview" aria-label="Live projected image on screen or retina">
+            <div class="preview-head" id="preview-title">Live Projection · Screen</div>
+            <canvas id="preview-canvas" width="220" height="210"></canvas>
+            <div class="telemetry">
+              <div><span>Orientation</span><strong id="tel-orient">Inverted</strong></div>
+              <div><span>Magnification</span><strong id="tel-mag">1.15×</strong></div>
+              <div><span>Clarity</span><strong id="tel-clarity">Sharp</strong></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="slider-deck">
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="ctrl-dist">Object Distance</label>
+              <output id="val-dist" for="ctrl-dist">220</output>
+            </div>
+            <input id="ctrl-dist" type="range" min="155" max="295" value="220">
+            <p class="slider-note">Closer object enlarges the inverted image on the screen.</p>
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="ctrl-height">Flame Height</label>
+              <output id="val-height" for="ctrl-height">52</output>
+            </div>
+            <input id="ctrl-height" type="range" min="18" max="76" value="52">
+            <p class="slider-note">Raising the amber flame lowers its inverted landing point.</p>
+          </div>
+
+          <div class="slider-card" id="card-aperture">
+            <div class="slider-top">
+              <label for="ctrl-aperture">Aperture Width</label>
+              <output id="val-aperture" for="ctrl-aperture">4 px</output>
+            </div>
+            <input id="ctrl-aperture" type="range" min="2" max="34" value="4">
+            <p class="slider-note">Wide pinhole expands the 3D cone into a bright blur disc.</p>
+          </div>
+
+          <div class="slider-card is-disabled" id="card-focus">
+            <div class="slider-top">
+              <label for="ctrl-focus">Lens Focus</label>
+              <output id="val-focus" for="ctrl-focus">0 (Retina)</output>
+            </div>
+            <input id="ctrl-focus" type="range" min="-32" max="32" value="0" disabled>
+            <p class="slider-note">Shift off 0 to move 3D convergence ahead of or behind the retina.</p>
+          </div>
+        </div>
+
+        <div class="lab-status-row">
+          <p id="result" class="result" role="status" aria-live="polite">Drag to orbit in 3D, switch modes, or click "Trace the amber ray" to follow light into the chamber.</p>
+        </div>
+
+        <div class="boundary-panel">
+          <div class="ctrl-row" role="group" aria-label="Philosophy and technology boundary">
+            <button type="button" class="pill-btn" data-boundary="tech" aria-pressed="true">What Optics Explains (Physical Image)</button>
+            <button type="button" class="pill-btn" data-boundary="phil" aria-pressed="false">Where Philosophy Begins (Conscious Perception)</button>
+          </div>
+          <p class="boundary-copy" id="boundary-copy">
+            <strong>Technological model:</strong> Ray geometry and lens refraction explain why a crisp, inverted physical picture forms on the retina — turning image formation into an experimental prediction later tested by Scheiner and Descartes <a class="citation" href="#dupre">[3]</a> <a class="citation" href="#baker">[4]</a>.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <div class="actions">
+      <button id="prev" class="pager" type="button" disabled>Previous</button>
+      <span id="progress" class="progress" aria-live="polite">Stop 1 of 4</span>
+      <button id="next" class="pager" type="button">Next stop</button>
+    </div>
+  </section>
+
+  <!-- MUTUAL LEARNING ANALYSIS -->
+  <section id="learning" class="after" aria-labelledby="learning-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Why this counts as mutual learning</p>
+        <h2 id="learning-title">Evaluating the Three Conditions</h2>
+      </div>
+      <p class="intro">Exchange alone is not mutual learning. Click each criterion below to inspect the historical evidence for how Latin Europe transformed Arabic optical knowledge.</p>
+    </div>
+
+    <div class="ml-grid" role="group" aria-label="Mutual learning criteria">
+      <button type="button" class="ml-card tilt-card" data-ml="0" aria-pressed="true">
+        <span class="ml-num">Condition 01 · Selection</span>
+        <h3>Active selection</h3>
+        <p class="ml-q">Did the receiving side choose and study what it received?</p>
+        <p class="ml-ev">Latin scholars voluntarily sought out and translated Ibn al-Haytham’s <cite>Book of Optics</cite> as <cite>De aspectibus</cite>, placing it at the core of medieval <cite>Perspectiva</cite> study.</p>
+      </button>
+
+      <button type="button" class="ml-card tilt-card" data-ml="1" aria-pressed="false">
+        <span class="ml-num">Condition 02 · Transformation</span>
+        <h3>Adaptation</h3>
+        <p class="ml-q">Did it adapt the inherited ideas into something new?</p>
+        <p class="ml-ev">Kepler carried incoming-ray geometry forward in 1604, pairing it with lens projection inside a camera obscura to resolve the puzzle of retinal image formation.</p>
+      </button>
+
+      <button type="button" class="ml-card tilt-card" data-ml="2" aria-pressed="false">
+        <span class="ml-num">Condition 03 · Continuity</span>
+        <h3>Lasting integration</h3>
+        <p class="ml-q">Did the transformation reshape the receiving tradition?</p>
+        <p class="ml-ev">Christoph Scheiner investigated retinal projection in <cite>The Eye</cite> (1619), and René Descartes described observing the inverted image directly in a prepared eye (1637).</p>
+      </button>
+    </div>
+
+    <div class="ml-spotlight" id="ml-spotlight" role="status" aria-live="polite">
+      <strong>Evidence spotlight (Active selection):</strong> Translation around 1200 was not imposed; Latin European scholars actively copied, commented on, and reorganized <cite>De aspectibus</cite> across university optical treatises such as Witelo’s <cite>Perspectiva</cite> <a class="citation" href="#survey">[2]</a> <a class="citation" href="#silk-road">[7]</a>.
+    </div>
+
+    <div class="verdict-grid">
+      <div class="verdict-box">
+        <span class="eyebrow eyebrow-dark">Verdict · Cross-Civilizational Assessment</span>
+        <h3>Mutual learning confirmed (with clear directionality)</h3>
+        <p>All three conditions are met. While Ibn al-Haytham himself built upon earlier Greek geometry from Euclid and Ptolemy, the documented 1200–1604 route traced here moved primarily from Arabic optical scholarship into Europe through voluntary scholarly translation and experimental adaptation <a class="citation" href="#smith">[1]</a> <a class="citation" href="#survey">[2]</a>.</p>
+      </div>
+      <div class="limit-box">
+        <span class="eyebrow">Philosophy × Technology</span>
+        <h3>Limit of the optical model</h3>
+        <p>Geometry and dark-room instruments explain <em>where</em> and <em>how</em> an upside-down image forms on the retina. Yet how human consciousness experiences an upright, meaningful world from that physical projection remains a distinct philosophical inquiry <a class="citation" href="#course">[6]</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="sources" id="sources" aria-labelledby="sources-title">
+    <p class="eyebrow">Evidence &amp; Further Reading</p>
+    <h2 id="sources-title">Sources</h2>
+    <div class="sources-grid">
+      <div class="source-group">
+        <h3>Historical Scholarship</h3>
+        <ol>
+          <li id="smith">
+            <a href="https://doi.org/10.1017/S0957423900002423" target="_blank" rel="noopener">A. Mark Smith (1998), <em>Ptolemy, Alhazen, and Kepler and the Problem of Optical Images</em></a>
+            <span class="source-note">Traces how incoming rays moved from Ptolemy and Ibn al-Haytham to Kepler’s retinal model.</span>
+          </li>
+          <li id="survey">
+            <a href="https://ethos.lps.library.cmu.edu/article/id/711/" target="_blank" rel="noopener">A. Mark Smith, <em>Optics to the Time of Kepler</em></a>
+            <span class="source-note">Documents the Arabic-to-Latin reception through <cite>De aspectibus</cite> and Witelo’s <cite>Perspectiva</cite>.</span>
+          </li>
+          <li id="dupre">
+            <a href="https://doi.org/10.1163/157338208X285026" target="_blank" rel="noopener">Sven Dupré (2008), <em>Inside the Camera Obscura: Kepler’s Experiment and Theory of Optical Imagery</em></a>
+            <span class="source-note">Examines Kepler’s dark-room lens observation and his 1604 optical synthesis.</span>
+          </li>
+          <li id="baker">
+            <a href="https://doi.org/10.1007/978-3-031-52954-2_2" target="_blank" rel="noopener">Tawrin Baker (2024), <em>Christoph Scheiner’s The Eye, that is, The Foundation of Optics (1619)</em></a>
+            <span class="source-note">Covers lasting experimental integration by Scheiner (1619) and Descartes (1637).</span>
+          </li>
+          <li id="raynaud">
+            <a href="https://doi.org/10.1007/978-3-319-47991-0" target="_blank" rel="noopener">Dominique Raynaud (2016), <em>A Critical Edition of Ibn al-Haytham’s On the Shape of the Eclipse</em></a>
+            <span class="source-note">Critical edition of Ibn al-Haytham’s separate pinhole treatise on inverted eclipse projection.</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="source-group">
+        <h3>Course Lectures</h3>
+        <ol start="6">
+          <li id="course">
+            Course lecture, Weeks 3–4, <cite>The Journey of Knowing</cite>, slides 2–3, 6, and 14.
+            <span class="source-note">Epistemology: what observation and reasoning show vs. the limits of physical models.</span>
+          </li>
+          <li id="silk-road">
+            Course lecture, Weeks 4–5, <cite>Civilizations in Dialogue Along the Silk Road</cite>, slides 6 and 10.
+            <span class="source-note">How translators and cross-cultural brokers enable ideas to move and transform.</span>
+          </li>
+          <li id="tianxia">
+            Course lecture, Weeks 9–10, <cite>Tianxia: From the Silk Road to Plural Global AI Governance</cite>, slide 7.
+            <span class="source-note">Framing plural knowledge traditions and cross-civilizational learning.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Where the Image Forms · Assignment 2 (Philosophy × Technological Dimension)</span>
+    <span>Self-contained 3D interactive exhibit · Verified against primary &amp; secondary sources</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  /* ---------- 0. Reusable 3D Perspective Projection Engine ---------- */
+  function project3D(x, y, z, cam) {
+    const px = x - cam.pivotX;
+    const py = y - (cam.pivotY || 0);
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const x1 = px * cy + z * sy;
+    const z1 = -px * sy + z * cy;
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const y2 = py * cp - z1 * sp;
+    const z2 = py * sp + z1 * cp;
+    const fov = cam.fov || 760;
+    const denom = Math.max(120, fov + z2);
+    const scale = (fov / denom) * (cam.zoom || 1);
+    return {
+      sx: cam.cx + x1 * scale,
+      sy: cam.cy + y2 * scale,
+      scale,
+      depth: z2
+    };
+  }
+
+  function draw3DPolygon(ctx, pts, cam, fillStyle, strokeStyle, lineWidth = 1.2) {
+    const proj = pts.map(p => project3D(p[0], p[1], p[2], cam));
+    ctx.beginPath();
+    ctx.moveTo(proj[0].sx, proj[0].sy);
+    for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].sx, proj[i].sy);
+    ctx.closePath();
+    if (fillStyle) {
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+    }
+    if (strokeStyle) {
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+    return proj;
+  }
+
+  function draw3DPolyline(ctx, pts, cam, strokeStyle, lineWidth = 1.6, dash = null) {
+    const proj = pts.map(p => project3D(p[0], p[1], p[2], cam));
+    ctx.save();
+    if (dash) ctx.setLineDash(dash);
+    ctx.strokeStyle = strokeStyle;
+    ctx.lineWidth = lineWidth;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(proj[0].sx, proj[0].sy);
+    for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].sx, proj[i].sy);
+    ctx.stroke();
+    ctx.restore();
+    return proj;
+  }
+
+  function draw3DCircle(ctx, cx, cy, cz, rx, ry, normalAxis, segments, cam, strokeStyle, fillStyle, lineWidth = 1.6) {
+    const pts = [];
+    for (let i = 0; i < segments; i++) {
+      const a = (i / segments) * Math.PI * 2;
+      const c = Math.cos(a), s = Math.sin(a);
+      if (normalAxis === 'x') pts.push([cx, cy + s * ry, cz + c * rx]);
+      else if (normalAxis === 'y') pts.push([cx + c * rx, cy, cz + s * ry]);
+      else pts.push([cx + c * rx, cy + s * ry, cz]);
+    }
+    return draw3DPolygon(ctx, pts, cam, fillStyle, strokeStyle, lineWidth);
+  }
+
+  function getFlameFlicker(timeMs) {
+    if (reducedMotion.matches) return { swayX: 0, stretch: 1, intensity: 1 };
+    const t = (timeMs || performance.now()) * 0.001;
+    return {
+      swayX: Math.sin(t * 3.8) * 0.9 + Math.sin(t * 7.1) * 0.45,
+      stretch: 1 + Math.sin(t * 5.2) * 0.05 + Math.cos(t * 8.7) * 0.025,
+      intensity: 0.95 + Math.sin(t * 6.4) * 0.04 + Math.cos(t * 11.3) * 0.02
+    };
+  }
+
+  function drawRealisticFlame2D(ctx, x, yTip, scale, inverted, flicker, alpha = 1) {
+    const s = Math.max(0.45, scale);
+    const dir = inverted ? -1 : 1;
+    const wickY = yTip + dir * 14 * s;
+    const sway = (flicker ? flicker.swayX : 0) * s;
+    const stretch = flicker ? flicker.stretch : 1;
+    const inten = flicker ? flicker.intensity : 1;
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    ctx.translate(x, wickY);
+    if (inverted) ctx.scale(1, -1);
+
+    // 1. Chiaroscuro warm additive outer halo
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const haloR = 28 * s * inten;
+    const halo = ctx.createRadialGradient(sway * 0.4, -8 * s, 1, sway * 0.4, -8 * s, haloR);
+    halo.addColorStop(0, 'rgba(255,226,158,0.52)');
+    halo.addColorStop(0.42, 'rgba(255,148,54,0.22)');
+    halo.addColorStop(1, 'rgba(255,92,24,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(sway * 0.4, -8 * s, haloR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 2. Outer orange-amber teardrop mantle
+    const tipY = -19.5 * s * stretch;
+    const outerGrad = ctx.createLinearGradient(0, 2 * s, sway, tipY);
+    outerGrad.addColorStop(0, '#ff6d1c');
+    outerGrad.addColorStop(0.48, '#ffb647');
+    outerGrad.addColorStop(1, '#ff6a18');
+    ctx.fillStyle = outerGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, 2.5 * s);
+    ctx.bezierCurveTo(-7.2 * s, 1.5 * s, -7.8 * s, -9.5 * s, sway * 1.1, tipY);
+    ctx.bezierCurveTo(7.8 * s, -9.5 * s, 7.2 * s, 1.5 * s, 0, 2.5 * s);
+    ctx.fill();
+
+    // 3. Luminous golden inner teardrop
+    const innerTipY = -14 * s * stretch;
+    const innerGrad = ctx.createLinearGradient(0, 1.5 * s, sway * 0.7, innerTipY);
+    innerGrad.addColorStop(0, '#ffcf61');
+    innerGrad.addColorStop(0.65, '#fff0b2');
+    innerGrad.addColorStop(1, '#ffad33');
+    ctx.fillStyle = innerGrad;
+    ctx.beginPath();
+    ctx.moveTo(0, 1.5 * s);
+    ctx.bezierCurveTo(-4.4 * s, 0.8 * s, -4.6 * s, -6.5 * s, sway * 0.7, innerTipY);
+    ctx.bezierCurveTo(4.6 * s, -6.5 * s, 4.4 * s, 0.8 * s, 0, 1.5 * s);
+    ctx.fill();
+
+    // 4. Incandescent white-hot inner core
+    ctx.fillStyle = 'rgba(255,253,242,0.95)';
+    ctx.beginPath();
+    ctx.ellipse(sway * 0.28, -5.2 * s, 2.1 * s, 4.4 * s * stretch, sway * 0.03, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 5. Authentic cobalt-blue combustion base zone
+    const blueGrad = ctx.createRadialGradient(0, -1 * s, 0.4 * s, 0, -1 * s, 5 * s);
+    blueGrad.addColorStop(0, 'rgba(92,170,255,0.82)');
+    blueGrad.addColorStop(1, 'rgba(54,114,228,0)');
+    ctx.fillStyle = blueGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, -1 * s, 4.6 * s, 3 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 6. Charred curved wick + red-hot ember tip
+    ctx.strokeStyle = '#241c17';
+    ctx.lineWidth = Math.max(1.2, 1.6 * s);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 3 * s);
+    ctx.quadraticCurveTo(0.8 * s, 0, 0, -2.5 * s);
+    ctx.stroke();
+
+    ctx.fillStyle = '#ff7b26';
+    ctx.beginPath();
+    ctx.arc(0, -2.5 * s, Math.max(1, 1.2 * s), 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawAdditiveVolumetricQuad(ctx, pts, cam, pSrc, pDst, cStart, cMid, cEnd) {
+    const proj = pts.map(p => project3D(p[0], p[1], p[2], cam));
+    const grad = ctx.createLinearGradient(pSrc.sx, pSrc.sy, pDst.sx, pDst.sy);
+    grad.addColorStop(0, cStart);
+    grad.addColorStop(0.5, cMid);
+    grad.addColorStop(1, cEnd);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(proj[0].sx, proj[0].sy);
+    for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].sx, proj[i].sy);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDustMotes(ctx, cam, xMin, xMax, ySpan, zSpan, timeMs) {
+    const t = reducedMotion.matches ? 0 : (timeMs || performance.now()) * 0.00045;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 9; i++) {
+      const u = ((i * 0.37 + t * (0.2 + (i % 3) * 0.08)) % 1);
+      const x = xMin + u * (xMax - xMin);
+      const y = Math.sin(i * 2.1 + t * 2.3) * ySpan;
+      const z = Math.cos(i * 1.7 + t * 1.9) * zSpan;
+      const p = project3D(x, y, z, cam);
+      const r = Math.max(1.2, 2.2 * p.scale);
+      const g = ctx.createRadialGradient(p.sx, p.sy, 0, p.sx, p.sy, r * 2.4);
+      g.addColorStop(0, 'rgba(255,220,150,0.55)');
+      g.addColorStop(1, 'rgba(255,180,90,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, r * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function draw3DCandle(ctx, x, yBase, yTop, cam, alpha = 1, radiusScale = 1, timeMs = 0) {
+    const flicker = getFlameFlicker(timeMs);
+    const pTop = project3D(x, yTop, 0, cam);
+    const pRim = project3D(x, yTop + 14, 0, cam);
+    const pBot = project3D(x, yBase, 0, cam);
+    const pHolder = project3D(x, yBase + 13, 0, cam);
+    const s = Math.max(0.62, pRim.scale * radiusScale);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // 1. Burnished brass candlestick saucer & stem
+    draw3DCircle(ctx, x, yBase + 12, 0, 15 * radiusScale, 15 * radiusScale, 'y', 20, cam, '#e0b363', 'rgba(130,90,34,0.82)', 1.4);
+    const brassGrad = ctx.createLinearGradient(pBot.sx - 5 * s, 0, pBot.sx + 5 * s, 0);
+    brassGrad.addColorStop(0, '#78521e');
+    brassGrad.addColorStop(0.45, '#e8bd6d');
+    brassGrad.addColorStop(1, '#5e3f14');
+    ctx.strokeStyle = brassGrad;
+    ctx.lineWidth = Math.max(4, 7 * s);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pBot.sx, pBot.sy);
+    ctx.lineTo(pHolder.sx, pHolder.sy);
+    ctx.stroke();
+
+    // 2. Cylindrical beeswax pillar with subsurface scattering
+    const w = Math.max(5.5, 9.2 * s);
+    const waxGrad = ctx.createLinearGradient(pRim.sx - w, 0, pRim.sx + w, 0);
+    waxGrad.addColorStop(0, '#968872');
+    waxGrad.addColorStop(0.42, '#f5ebd6');
+    waxGrad.addColorStop(1, '#ae9e84');
+    ctx.strokeStyle = waxGrad;
+    ctx.lineWidth = w;
+    ctx.lineCap = 'butt';
+    ctx.beginPath();
+    ctx.moveTo(pRim.sx, pRim.sy);
+    ctx.lineTo(pBot.sx, pBot.sy);
+    ctx.stroke();
+
+    // Warm amber subsurface scatter glow in upper 45% of wax
+    const sssGrad = ctx.createLinearGradient(pRim.sx, pRim.sy, pBot.sx, pBot.sy);
+    sssGrad.addColorStop(0, 'rgba(255,174,72,0.68)');
+    sssGrad.addColorStop(0.42, 'rgba(255,134,42,0.16)');
+    sssGrad.addColorStop(1, 'rgba(255,134,42,0)');
+    ctx.strokeStyle = sssGrad;
+    ctx.lineWidth = w * 0.92;
+    ctx.beginPath();
+    ctx.moveTo(pRim.sx, pRim.sy);
+    ctx.lineTo(pBot.sx, pBot.sy);
+    ctx.stroke();
+
+    // Molten top wax pool rim
+    draw3DCircle(ctx, x, yTop + 14, 0, 4.6 * radiusScale, 4.6 * radiusScale, 'y', 16, cam, '#fff1d2', 'rgba(255,198,108,0.52)', 1.1);
+
+    // Subtle cyan optical reference dot at candle base
+    ctx.fillStyle = '#7ce4da';
+    ctx.beginPath();
+    ctx.arc(pBot.sx, pBot.sy, Math.max(2.6, 3.8 * pBot.scale), 0, Math.PI * 2);
+    ctx.fill();
+
+    // 3. Multi-layer realistic flame
+    drawRealisticFlame2D(ctx, pTop.sx, pTop.sy, s * 0.96, false, flicker, alpha);
+
+    ctx.restore();
+  }
+
+  function drawProjectedCandle3D(ctx, pBot, pFlame, scale, blurSpread, brightness, flicker) {
+    ctx.save();
+    if (blurSpread > 1.2 && 'filter' in ctx) {
+      ctx.filter = `blur(${Math.min(10, blurSpread * 0.42).toFixed(1)}px)`;
+    }
+    ctx.globalAlpha = Math.max(0.32, Math.min(1, brightness));
+
+    // Inverted wax column (top base down to bottom flame wick)
+    const dx = pFlame.sx - pBot.sx;
+    const dy = pFlame.sy - pBot.sy;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const pWick = { sx: pFlame.sx - ux * 12 * scale, sy: pFlame.sy - uy * 12 * scale };
+
+    const invWaxGrad = ctx.createLinearGradient(pBot.sx, pBot.sy, pWick.sx, pWick.sy);
+    invWaxGrad.addColorStop(0, 'rgba(205,194,172,0.72)');
+    invWaxGrad.addColorStop(0.6, 'rgba(242,226,198,0.85)');
+    invWaxGrad.addColorStop(1, 'rgba(255,186,99,0.92)');
+    ctx.strokeStyle = invWaxGrad;
+    ctx.lineWidth = Math.max(3.5, 6.2 * scale);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pBot.sx, pBot.sy);
+    ctx.lineTo(pWick.sx, pWick.sy);
+    ctx.stroke();
+
+    // Cyan top base point
+    ctx.fillStyle = '#7ce4da';
+    ctx.beginPath();
+    ctx.arc(pBot.sx, pBot.sy, Math.max(2.6, 3.8 * scale), 0, Math.PI * 2);
+    ctx.fill();
+
+    // Realistic inverted flame
+    drawRealisticFlame2D(ctx, pFlame.sx, pFlame.sy, Math.max(0.45, scale * 0.85), true, flicker, 0.96);
+    ctx.restore();
+  }
+
+  function draw3DLabel(ctx, text, x, y, z, cam, color = '#9eb5b0') {
+    const p = project3D(x, y, z, cam);
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.font = `600 ${Math.max(10.5, 12 * Math.min(1.12, p.scale)).toFixed(1)}px "Cascadia Mono", Consolas, monospace`;
+    ctx.textAlign = 'center';
+    ctx.fillText(text, p.sx, p.sy);
+    ctx.restore();
+  }
+
+  /* ---------- 1. Hero 3D Camera Obscura Diorama ---------- */
+  const heroCanvas = document.getElementById('hero-3d');
+  const heroCtx = heroCanvas.getContext('2d');
+  const heroReadout = document.getElementById('hero-readout');
+  const heroCam = {
+    yaw: -0.38,
+    pitch: 0.24,
+    targetYaw: -0.38,
+    targetPitch: 0.24,
+    cx: 214,
+    cy: 128,
+    pivotX: 16,
+    pivotY: 0,
+    fov: 620,
+    zoom: 0.66
+  };
+  let heroDragging = false;
+  let heroLastPt = null;
+  let heroTouched = false;
+
+  function drawHero3D(timeMs) {
+    const W = 420, H = 255;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (heroCanvas.width !== W * dpr) {
+      heroCanvas.width = W * dpr;
+      heroCanvas.height = H * dpr;
+    }
+    heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    heroCtx.clearRect(0, 0, W, H);
+
+    const flicker = getFlameFlicker(timeMs);
+    const objX = -175, scrX = 205, halfH = 88, halfZ = 68;
+    const yTop = -52, yBase = 42, apR = 6;
+    const dO = -objX, dI = scrX;
+    const mag = dI / dO;
+
+    // Floor grid inside darkroom
+    for (let gx = 0; gx <= scrX; gx += 41) {
+      draw3DPolyline(heroCtx, [[gx, halfH, -halfZ], [gx, halfH, halfZ]], heroCam, 'rgba(124,228,218,0.1)', 1);
+    }
+    for (let gz = -halfZ; gz <= halfZ; gz += 34) {
+      draw3DPolyline(heroCtx, [[0, halfH, gz], [scrX, halfH, gz]], heroCam, 'rgba(124,228,218,0.1)', 1);
+    }
+
+    // Back / side walls sorted subtly by yaw
+    const backZ = heroCam.yaw >= 0 ? -halfZ : halfZ;
+    const frontZ = -backZ;
+    draw3DPolygon(heroCtx, [[0, -halfH, backZ], [scrX, -halfH, backZ], [scrX, halfH, backZ], [0, halfH, backZ]], heroCam, 'rgba(21,41,47,0.52)', 'rgba(124,228,218,0.22)', 1);
+    draw3DPolygon(heroCtx, [[0, halfH, -halfZ], [scrX, halfH, -halfZ], [scrX, halfH, halfZ], [0, halfH, halfZ]], heroCam, 'rgba(12,24,28,0.48)', 'rgba(124,228,218,0.22)', 1);
+    draw3DPolygon(heroCtx, [[0, -halfH, -halfZ], [scrX, -halfH, -halfZ], [scrX, -halfH, halfZ], [0, -halfH, halfZ]], heroCam, 'rgba(21,41,47,0.24)', 'rgba(124,228,218,0.18)', 1);
+
+    // Rear screen plane
+    draw3DPolygon(heroCtx, [[scrX, -halfH, -halfZ], [scrX, -halfH, halfZ], [scrX, halfH, halfZ], [scrX, halfH, -halfZ]], heroCam, 'rgba(124,228,218,0.1)', '#7ce4da', 1.8);
+
+    // Volumetric 3D rays with additive Tyndall cone glow
+    const rim = 6;
+    const pTopObj = project3D(objX, yTop, 0, heroCam);
+    const pBotObj = project3D(objX, yBase, 0, heroCam);
+    const pTopImg = project3D(scrX, -yTop * mag, 0, heroCam);
+    const pBotImg = project3D(scrX, -yBase * mag, 0, heroCam);
+
+    const rimPts = [], amberEnds = [], cyanEnds = [];
+    for (let i = 0; i < rim; i++) {
+      const a = (i / rim) * Math.PI * 2;
+      const py = apR * Math.sin(a), pz = apR * Math.cos(a);
+      rimPts.push([0, py, pz]);
+      amberEnds.push([scrX, py + (py - yTop) * mag, pz * (1 + mag)]);
+      cyanEnds.push([scrX, py + (py - yBase) * mag, pz * (1 + mag)]);
+    }
+    for (let i = 0; i < rim; i++) {
+      const j = (i + 1) % rim;
+      drawAdditiveVolumetricQuad(heroCtx, [[objX, yBase, 0], rimPts[i], rimPts[j]], heroCam, pBotObj, pBotImg, 'rgba(124,228,218,0.1)', 'rgba(124,228,218,0.05)', 'rgba(124,228,218,0.08)');
+      drawAdditiveVolumetricQuad(heroCtx, [rimPts[i], cyanEnds[i], cyanEnds[j], rimPts[j]], heroCam, pBotObj, pBotImg, 'rgba(124,228,218,0.09)', 'rgba(124,228,218,0.04)', 'rgba(124,228,218,0.1)');
+      drawAdditiveVolumetricQuad(heroCtx, [[objX, yTop, 0], rimPts[i], rimPts[j]], heroCam, pTopObj, pTopImg, 'rgba(255,186,99,0.16)', 'rgba(255,165,70,0.07)', 'rgba(255,190,105,0.1)');
+      drawAdditiveVolumetricQuad(heroCtx, [rimPts[i], amberEnds[i], amberEnds[j], rimPts[j]], heroCam, pTopObj, pTopImg, 'rgba(255,186,99,0.12)', 'rgba(255,165,70,0.06)', 'rgba(255,205,130,0.12)');
+      draw3DPolyline(heroCtx, [[objX, yBase, 0], rimPts[i], cyanEnds[i]], heroCam, 'rgba(124,228,218,0.28)', 1);
+      draw3DPolyline(heroCtx, [[objX, yTop, 0], rimPts[i], amberEnds[i]], heroCam, 'rgba(255,186,99,0.36)', 1.1);
+    }
+
+    drawDustMotes(heroCtx, heroCam, 18, scrX - 18, 42, 34, timeMs);
+
+    // Center bright rays
+    draw3DPolyline(heroCtx, [[objX, yBase, 0], [0, 0, 0], [scrX, -yBase * mag, 0]], heroCam, '#7ce4da', 2);
+    draw3DPolyline(heroCtx, [[objX, yTop, 0], [0, 0, 0], [scrX, -yTop * mag, 0]], heroCam, '#ffba63', 2.4);
+
+    // Realistic inverted candle projected onto 3D screen
+    drawProjectedCandle3D(heroCtx, pBotImg, pTopImg, Math.max(0.5, pTopImg.scale), 1.4, 0.92, flicker);
+
+    // Front aperture wall with warm light spill
+    draw3DPolygon(heroCtx, [[0, -halfH, -halfZ], [0, -halfH, halfZ], [0, halfH, halfZ], [0, halfH, -halfZ]], heroCam, 'rgba(28,48,54,0.42)', '#8aa39f', 1.7);
+    const pAp = project3D(0, 0, 0, heroCam);
+    heroCtx.save();
+    heroCtx.globalCompositeOperation = 'lighter';
+    const spill = heroCtx.createRadialGradient(pAp.sx, pAp.sy, 2, pAp.sx, pAp.sy, 46);
+    spill.addColorStop(0, 'rgba(255,190,105,0.22)');
+    spill.addColorStop(1, 'rgba(255,160,60,0)');
+    heroCtx.fillStyle = spill;
+    heroCtx.beginPath();
+    heroCtx.arc(pAp.sx, pAp.sy, 46, 0, Math.PI * 2);
+    heroCtx.fill();
+    heroCtx.restore();
+    draw3DCircle(heroCtx, 0, 0, 0, apR + 1.5, apR + 1.5, 'x', 20, heroCam, '#ffba63', 'rgba(255,186,99,0.25)', 1.8);
+
+    // Front transparent box edge
+    draw3DPolygon(heroCtx, [[0, -halfH, frontZ], [scrX, -halfH, frontZ], [scrX, halfH, frontZ], [0, halfH, frontZ]], heroCam, null, 'rgba(124,228,218,0.22)', 1);
+
+    // Realistic brass & beeswax candle outside on left
+    draw3DCandle(heroCtx, objX, yBase, yTop, heroCam, 1, 0.9, timeMs);
+
+    // 3D Labels
+    draw3DLabel(heroCtx, 'OBJECT', objX, halfH + 16, 0, heroCam, '#9eb5b0');
+    draw3DLabel(heroCtx, 'PINHOLE', 0, -halfH - 12, 0, heroCam, '#ffba63');
+    draw3DLabel(heroCtx, 'SCREEN', scrX, -halfH - 12, 0, heroCam, '#7ce4da');
+
+    const deg = Math.round((heroCam.yaw * 180) / Math.PI);
+    heroReadout.textContent = `3D Orbit · Yaw ${deg}° · Inverted`;
+  }
+
+  heroCanvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    heroDragging = true;
+    heroTouched = true;
+    heroLastPt = { x: e.clientX, y: e.clientY };
+    heroCanvas.classList.add('dragging');
+    heroCanvas.setPointerCapture(e.pointerId);
+  });
+  heroCanvas.addEventListener('pointermove', e => {
+    if (heroDragging && heroLastPt) {
+      const dx = e.clientX - heroLastPt.x;
+      const dy = e.clientY - heroLastPt.y;
+      heroLastPt = { x: e.clientX, y: e.clientY };
+      heroCam.targetYaw = Math.max(-1.15, Math.min(1.15, heroCam.targetYaw + dx * 0.008));
+      heroCam.targetPitch = Math.max(-0.45, Math.min(0.55, heroCam.targetPitch + dy * 0.006));
+      if (reducedMotion.matches) {
+        heroCam.yaw = heroCam.targetYaw;
+        heroCam.pitch = heroCam.targetPitch;
+        drawHero3D();
+      }
+    }
+  });
+  function endHeroDrag(e) {
+    if (!heroDragging) return;
+    heroDragging = false;
+    heroCanvas.classList.remove('dragging');
+    if (heroCanvas.hasPointerCapture(e.pointerId)) heroCanvas.releasePointerCapture(e.pointerId);
+  }
+  heroCanvas.addEventListener('pointerup', endHeroDrag);
+  heroCanvas.addEventListener('pointercancel', endHeroDrag);
+
+  function tickHero3D(ts) {
+    if (!heroDragging && !heroTouched && !reducedMotion.matches) {
+      heroCam.targetYaw = -0.35 + Math.sin(ts / 1800) * 0.22;
+      heroCam.targetPitch = 0.23 + Math.cos(ts / 2400) * 0.06;
+    }
+    heroCam.yaw += (heroCam.targetYaw - heroCam.yaw) * 0.12;
+    heroCam.pitch += (heroCam.targetPitch - heroCam.pitch) * 0.12;
+    drawHero3D(ts);
+    if (!reducedMotion.matches) requestAnimationFrame(tickHero3D);
+  }
+  if (reducedMotion.matches) drawHero3D(0);
+  else requestAnimationFrame(tickHero3D);
+
+  /* ---------- 2. Tactile CSS 3D Card Tilt & Map 3D Relief ---------- */
+  if (finePointer.matches && !reducedMotion.matches) {
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(840px) rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg) translateZ(4px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  const mapStage = document.getElementById('map-stage');
+  const map3dToggle = document.getElementById('map-3d-toggle');
+  map3dToggle.addEventListener('click', () => {
+    const next = mapStage.getAttribute('data-relief') !== 'true';
+    mapStage.setAttribute('data-relief', String(next));
+    map3dToggle.setAttribute('aria-pressed', String(next));
+    map3dToggle.textContent = next ? '3D Relief View' : 'Flat Map View';
+  });
+
+  /* ---------- 3. Timeline + Map Synchronization ---------- */
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const stages = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const mapNodes = [...document.querySelectorAll('.map-node')];
+  const routeChips = [...document.querySelectorAll('.route-chip')];
+  const routeActivePath = document.getElementById('map-route-active');
+  const routeLegend = document.getElementById('route-legend');
+  const navProgress = document.getElementById('nav-progress');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const progressEl = document.getElementById('progress');
+
+  const stageMeta = [
+    { legend: 'Stage 1 / 4 · Greek extramission → Arabic incoming light (Cairo)', progress: '01 / 04' },
+    { legend: 'Stage 2 / 4 · Arabic Kitāb al-Manāẓir → Latin De aspectibus', progress: '02 / 04' },
+    { legend: 'Stage 3 / 4 · De aspectibus → Witelo’s Perspectiva (13th c.)', progress: '03 / 04' },
+    { legend: 'Stage 4 / 4 · Perspectiva → Kepler’s 3D camera obscura eye model (1604)', progress: '04 / 04' }
+  ];
+
+  const routeFractions = [0.02, 0.52, 0.82, 1.0];
+  const totalRouteLen = routeActivePath.getTotalLength();
+  routeActivePath.style.strokeDasharray = totalRouteLen;
+
+  let step = 0;
+
+  function select(index, focusTab = false, updateAddress = true) {
+    step = Math.max(0, Math.min(tabs.length - 1, index));
+    tabs.forEach((tab, i) => {
+      const active = i === step;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      stages[i].hidden = !active;
+    });
+
+    mapNodes.forEach((node, i) => node.setAttribute('data-active', String(i === step)));
+    routeChips.forEach((chip, i) => chip.setAttribute('data-active', String(i === step)));
+    routeActivePath.style.strokeDashoffset = (totalRouteLen * (1 - routeFractions[step])).toFixed(1);
+    routeLegend.textContent = stageMeta[step].legend;
+    navProgress.textContent = stageMeta[step].progress;
+
+    prevBtn.disabled = step === 0;
+    nextBtn.disabled = step === tabs.length - 1;
+    progressEl.textContent = `Stop ${step + 1} of ${tabs.length}`;
+
+    if (updateAddress) history.replaceState(null, '', '#' + stages[step].id);
+    if (focusTab) tabs[step].focus({ preventScroll: true });
+    if (step === 3) {
+      requestAnimationFrame(() => {
+        resizeAndDrawLab();
+        if (!reducedMotion.matches) ensureLabLoop();
+      });
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const targets = {
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        ArrowRight: (i + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      select(targets[event.key], true);
+    });
+  });
+
+  mapNodes.forEach(node => {
+    const idx = Number(node.dataset.stop);
+    node.addEventListener('click', () => select(idx));
+    node.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        select(idx);
+      }
+    });
+  });
+
+  routeChips.forEach(chip => chip.addEventListener('click', () => select(Number(chip.dataset.chip))));
+
+  function move(index) {
+    select(index, true);
+    tabs[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  prevBtn.addEventListener('click', () => move(step - 1));
+  nextBtn.addEventListener('click', () => move(step + 1));
+
+  function jumpToStop(idx, scrollTargetId) {
+    select(idx, false, true);
+    document.getElementById(scrollTargetId).scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }
+  document.getElementById('nav-lab-link').addEventListener('click', e => {
+    e.preventDefault();
+    jumpToStop(3, 'kepler');
+  });
+  document.getElementById('btn-jump-lab').addEventListener('click', e => {
+    e.preventDefault();
+    jumpToStop(3, 'kepler');
+  });
+  document.getElementById('btn-start-cairo').addEventListener('click', e => {
+    e.preventDefault();
+    jumpToStop(0, 'timeline');
+  });
+
+  function readAddress() {
+    const idx = stages.findIndex(stage => '#' + stage.id === location.hash);
+    if (idx >= 0) select(idx, false, false);
+  }
+  window.addEventListener('hashchange', readAddress);
+
+  /* ---------- 4. Stop 1: Cairo Direction of Sight Experiment ---------- */
+  const sightBtns = [...document.querySelectorAll('[data-sight]')];
+  const raysPtolemy = document.getElementById('rays-ptolemy');
+  const raysAlhazen = document.getElementById('rays-alhazen');
+  const glareBtn = document.getElementById('glare-btn');
+  const cairoCandleRange = document.getElementById('cairo-candle-height');
+  const cairoCandleRect = document.getElementById('cairo-candle-rect');
+  const cairoCandleSss = document.getElementById('cairo-candle-sss');
+  const cairoCandleRim = document.getElementById('cairo-candle-rim');
+  const cairoFlameGroup = document.getElementById('cairo-flame-group');
+  const glareHalo = document.getElementById('glare-halo');
+  const sightStatus = document.getElementById('sight-status');
+  const pulseAmber = document.getElementById('pulse-amber');
+  const pulseCyan = document.getElementById('pulse-cyan');
+
+  const ptRay1 = document.getElementById('pt-ray-1');
+  const ptRay2 = document.getElementById('pt-ray-2');
+  const alRayTop = document.getElementById('al-ray-top');
+  const alRayMid = document.getElementById('al-ray-mid');
+
+  let sightMode = 'ptolemy';
+  let glareTimeout = null;
+
+  function updateCairoGeometry() {
+    const flameY = Number(cairoCandleRange.value);
+    const rimY = flameY + 13;
+    const waxH = Math.max(8, 158 - rimY);
+    const midY = (flameY + 158) / 2;
+
+    cairoFlameGroup.setAttribute('transform', `translate(454, ${flameY})`);
+    cairoCandleRect.setAttribute('y', rimY);
+    cairoCandleRect.setAttribute('height', waxH);
+    cairoCandleSss.setAttribute('y', rimY);
+    cairoCandleSss.setAttribute('height', Math.min(waxH, 36));
+    cairoCandleRim.setAttribute('cy', rimY);
+    glareHalo.setAttribute('cy', flameY);
+
+    ptRay1.setAttribute('y2', flameY);
+    ptRay2.setAttribute('y2', midY);
+    alRayTop.setAttribute('y1', flameY);
+    alRayMid.setAttribute('y1', midY);
+  }
+
+  function setSightMode(nextMode) {
+    sightMode = nextMode;
+    sightBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sight === sightMode)));
+    if (sightMode === 'ptolemy') {
+      raysPtolemy.removeAttribute('hidden');
+      raysAlhazen.setAttribute('hidden', '');
+    } else {
+      raysPtolemy.setAttribute('hidden', '');
+      raysAlhazen.removeAttribute('hidden');
+    }
+    sightStatus.innerHTML = sightMode === 'ptolemy'
+      ? "<strong>Ptolemy's account:</strong> Visual rays issue outward from the eye like probes. Try clicking <em>Run Bright Glare Test</em> to test this claim."
+      : "<strong>Ibn al-Haytham's account:</strong> Straight light rays travel from every point on the candle into the eye. Drag the flame height or run the glare test.";
+  }
+
+  sightBtns.forEach(btn => btn.addEventListener('click', () => setSightMode(btn.dataset.sight)));
+  cairoCandleRange.addEventListener('input', updateCairoGeometry);
+
+  glareBtn.addEventListener('click', () => {
+    clearTimeout(glareTimeout);
+    glareHalo.setAttribute('opacity', '0.92');
+    glareHalo.setAttribute('r', '76');
+    document.getElementById('eye-core').setAttribute('fill', sightMode === 'alhazen' ? '#ffba63' : '#2a464d');
+    if (sightMode === 'ptolemy') {
+      sightStatus.innerHTML = "<strong>Ibn al-Haytham's empirical objection:</strong> Why does staring at a bright light dazzle or hurt the eye? If sight only sent passive rays out, intense external light would not physically overwhelm the organ.";
+    } else {
+      sightStatus.innerHTML = "<strong>Empirical confirmation:</strong> Intense light physically enters the eye and overwhelms the surface of sight — direct evidence that light travels from object to eye.";
+    }
+    glareTimeout = setTimeout(() => {
+      glareHalo.setAttribute('opacity', '0');
+      glareHalo.setAttribute('r', '54');
+      document.getElementById('eye-core').setAttribute('fill', '#091519');
+    }, 1500);
+  });
+
+  let photonT = 0;
+  function animateCairoPhotons() {
+    if (step === 0 && sightMode === 'alhazen' && !reducedMotion.matches) {
+      photonT = (photonT + 0.016) % 1;
+      const flameY = Number(cairoCandleRange.value);
+      const ax = 444 + (128 - 444) * photonT;
+      const ay = flameY + (106 - flameY) * photonT;
+      const cx = 444 + (128 - 444) * ((photonT + 0.5) % 1);
+      const cy = 156 + (114 - 156) * ((photonT + 0.5) % 1);
+      pulseAmber.setAttribute('cx', ax.toFixed(1));
+      pulseAmber.setAttribute('cy', ay.toFixed(1));
+      pulseCyan.setAttribute('cx', cx.toFixed(1));
+      pulseCyan.setAttribute('cy', cy.toFixed(1));
+    }
+    requestAnimationFrame(animateCairoPhotons);
+  }
+  updateCairoGeometry();
+  if (!reducedMotion.matches) requestAnimationFrame(animateCairoPhotons);
+
+  /* ---------- 5. Stop 2: 3D Parallel Manuscript Folios ---------- */
+  const bridgeData = [
+    {
+      arLabel: 'Arabic Original · 11th c.',
+      arTerm: 'Kitāb al-Manāẓir',
+      arDesc: 'Ibn al-Haytham’s seven-book optical treatise combining geometry, anatomy, and physical light experiments in Cairo.',
+      laLabel: 'Latin Codex · c. 1200',
+      laTerm: 'De aspectibus',
+      laDesc: 'The Latin translation circulating through European libraries and universities as the standard reference on vision.',
+      shift: '<strong>What this shift enabled:</strong> Translating <cite>Kitāb al-Manāẓir</cite> into Latin gave European readers direct access to incoming-light proofs rather than relying solely on Greek extramission texts.'
+    },
+    {
+      arLabel: 'Arabic Author · Cairo',
+      arTerm: 'Ibn al-Haytham',
+      arDesc: 'Demonstrated through geometry and observation that physical light travels from each object point into the eye.',
+      laLabel: 'Latinized Authority',
+      laTerm: 'Alhazen',
+      laDesc: 'Cited by Latin scholars alongside Euclid and Ptolemy as a foundational authority on optical science and perspective.',
+      shift: '<strong>What this shift enabled:</strong> Under the name <em>Alhazen</em>, Arabic optical reasoning entered European academic debate and stayed central for more than three centuries.'
+    },
+    {
+      arLabel: 'Optical Principle',
+      arTerm: 'Point-to-point rays',
+      arDesc: 'Every illuminated point radiates light in straight lines toward the observer, preserving geometric order.',
+      laLabel: 'Medieval Latin Tradition',
+      laTerm: 'Perspectiva',
+      laDesc: 'Scholars mastered ray tracing yet struggled to explain how crossing rays avoid scrambling or inverting inside the eye.',
+      shift: '<strong>What this shift enabled:</strong> Ray geometry crossed borders intact, setting up the exact geometric puzzle Kepler would solve with a camera obscura in 1604.'
+    }
+  ];
+  const parallelGrid = document.getElementById('parallel-grid');
+  const bridgeBtns = [...document.querySelectorAll('[data-bridge]')];
+  bridgeBtns.forEach(btn => btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.bridge);
+    bridgeBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const item = bridgeData[idx];
+    document.getElementById('ms-ar-label').textContent = item.arLabel;
+    document.getElementById('ms-ar-term').textContent = item.arTerm;
+    document.getElementById('ms-ar-desc').textContent = item.arDesc;
+    document.getElementById('ms-la-label').textContent = item.laLabel;
+    document.getElementById('ms-la-term').textContent = item.laTerm;
+    document.getElementById('ms-la-desc').textContent = item.laDesc;
+    document.getElementById('ms-shift-box').innerHTML = item.shift;
+    if (!reducedMotion.matches) {
+      parallelGrid.classList.remove('folio-turn');
+      void parallelGrid.offsetWidth;
+      parallelGrid.classList.add('folio-turn');
+    }
+  }));
+
+  /* ---------- 6. Stop 3: Witelo Citation Chain ---------- */
+  const chainData = [
+    {
+      inherited: 'Greek ray geometry paired with physical light traveling from every point on an object toward the eye.',
+      puzzle: 'To prevent an upside-down image inside the eye, Alhazen suggested selecting only perpendicular rays at the front crystalline lens so rays would not cross.',
+      forward: 'A rigorous geometric framework for refraction and ray paths waiting for a physical camera obscura test.'
+    },
+    {
+      inherited: 'Drew directly on the Latin De aspectibus to synthesize optical geometry for European readers in Perspectiva.',
+      puzzle: 'Kept the assumption that coherent sight requires an upright form before rays cross — leaving the retinal back of the eye unexplained as a screen.',
+      forward: 'Codified a clear medieval treatise that remained a primary reference text into the early 17th century.'
+    },
+    {
+      inherited: 'Kepler explicitly named his 1604 book A Supplement to Witelo, building straight onto Witelo’s Perspectiva.',
+      puzzle: 'Resolved the puzzle by letting all rays from a point refract through the lens and cross — placing a real, inverted picture directly on the retina.',
+      forward: 'Turned the eye’s image formation into a physical prediction that Scheiner (1619) and Descartes (1637) could verify experimentally.'
+    }
+  ];
+  const chainBtns = [...document.querySelectorAll('[data-chain]')];
+  chainBtns.forEach(btn => btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.chain);
+    chainBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const d = chainData[idx];
+    document.getElementById('ch-inherited').textContent = d.inherited;
+    document.getElementById('ch-puzzle').textContent = d.puzzle;
+    document.getElementById('ch-forward').textContent = d.forward;
+  }));
+
+  /* ---------- 7. Stop 4: True 3D Interactive Optical Darkroom Lab ---------- */
+  const labCanvas = document.getElementById('lab-canvas');
+  const labCtx = labCanvas.getContext('2d');
+  const previewCanvas = document.getElementById('preview-canvas');
+  const prevCtx = previewCanvas.getContext('2d');
+
+  const modeButtons = [...document.querySelectorAll('[data-model]')];
+  const camButtons = [...document.querySelectorAll('.cam-btn[data-cam]')];
+  const autoOrbitBtn = document.getElementById('btn-auto-orbit');
+  const camReadout = document.getElementById('cam-readout');
+  const traceBtn = document.querySelector('.trace');
+  const resetBtn = document.getElementById('lab-reset');
+  const resultEl = document.getElementById('result');
+  const benchNoteEl = document.getElementById('bench-mode-note');
+  const previewTitleEl = document.getElementById('preview-title');
+  const telOrientEl = document.getElementById('tel-orient');
+  const telMagEl = document.getElementById('tel-mag');
+  const telClarityEl = document.getElementById('tel-clarity');
+
+  const ctrlDist = document.getElementById('ctrl-dist');
+  const ctrlHeight = document.getElementById('ctrl-height');
+  const ctrlAperture = document.getElementById('ctrl-aperture');
+  const ctrlFocus = document.getElementById('ctrl-focus');
+  const valDist = document.getElementById('val-dist');
+  const valHeight = document.getElementById('val-height');
+  const valAperture = document.getElementById('val-aperture');
+  const valFocus = document.getElementById('val-focus');
+  const cardAperture = document.getElementById('card-aperture');
+  const cardFocus = document.getElementById('card-focus');
+
+  let model = 'pin';
+  const labState = {
+    dist: 220,
+    height: 52,
+    aperture: 4,
+    focus: 0
+  };
+  const labCam = {
+    yaw: -0.46,
+    pitch: 0.26,
+    targetYaw: -0.46,
+    targetPitch: 0.26,
+    autoOrbit: false,
+    orbitPhase: 0
+  };
+  let traceAnim = { active: false, progress: 0, startTime: 0 };
+  let isOrbitingLab = false;
+  let labLastPt = null;
+  let labLoopId = null;
+
+  const LOGICAL_W = 760;
+  function getLogicalH() {
+    return model === 'both' ? 465 : 355;
+  }
+
+  function syncLabUI() {
+    valDist.textContent = String(labState.dist);
+    valHeight.textContent = String(labState.height);
+    valAperture.textContent = `${labState.aperture} px`;
+    valFocus.textContent = labState.focus === 0 ? '0 (Retina)' : (labState.focus > 0 ? `+${labState.focus} behind` : `${labState.focus} ahead`);
+
+    const usesAperture = model === 'pin' || model === 'both';
+    const usesFocus = model === 'eye' || model === 'both';
+    ctrlAperture.disabled = !usesAperture;
+    ctrlFocus.disabled = !usesFocus;
+    cardAperture.classList.toggle('is-disabled', !usesAperture);
+    cardFocus.classList.toggle('is-disabled', !usesFocus);
+
+    labCanvas.classList.toggle('is-both', model === 'both');
+    if (model === 'pin') {
+      benchNoteEl.textContent = '3D volumetric pinhole cone';
+      previewTitleEl.textContent = 'Live Projection · Screen';
+    } else if (model === 'eye') {
+      benchNoteEl.textContent = '3D spherical eyeball & curved retina';
+      previewTitleEl.textContent = 'Live Projection · Retina';
+    } else {
+      benchNoteEl.textContent = 'Synchronized 3D comparison';
+      previewTitleEl.textContent = 'Live Projection · Both';
+    }
+  }
+
+  function intersectRaySphere(P, dirTarget, C, R) {
+    const dx = dirTarget[0] - P[0];
+    const dy = dirTarget[1] - P[1];
+    const dz = dirTarget[2] - P[2];
+    const len = Math.hypot(dx, dy, dz) || 1;
+    const ux = dx / len, uy = dy / len, uz = dz / len;
+    const mx = P[0] - C[0], my = P[1] - C[1], mz = P[2] - C[2];
+    const b = mx * ux + my * uy + mz * uz;
+    const c = (mx * mx + my * my + mz * mz) - R * R;
+    const disc = Math.max(0, b * b - c);
+    const t = -b + Math.sqrt(disc);
+    return [P[0] + ux * t, P[1] + uy * t, P[2] + uz * t];
+  }
+
+  function draw3DTraceBeam(ctx, pts, progress, cam, kind, maxLabelY = 340) {
+    if (progress <= 0) return;
+    const p1 = project3D(pts[0][0], pts[0][1], pts[0][2], cam);
+    const p2 = project3D(pts[1][0], pts[1][1], pts[1][2], cam);
+    const p3 = project3D(pts[2][0], pts[2][1], pts[2][2], cam);
+    const seg1 = Math.hypot(p2.sx - p1.sx, p2.sy - p1.sy);
+    const seg2 = Math.hypot(p3.sx - p2.sx, p3.sy - p2.sy);
+    const total = seg1 + seg2 || 1;
+    const dist = progress * total;
+
+    let hx, hy;
+    ctx.save();
+    ctx.strokeStyle = '#ffe7ba';
+    ctx.shadowColor = '#ffba63';
+    ctx.shadowBlur = 13;
+    ctx.lineWidth = 4.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(p1.sx, p1.sy);
+    if (dist <= seg1) {
+      const r = dist / (seg1 || 1);
+      hx = p1.sx + (p2.sx - p1.sx) * r;
+      hy = p1.sy + (p2.sy - p1.sy) * r;
+      ctx.lineTo(hx, hy);
+    } else {
+      const r = Math.min(1, (dist - seg1) / (seg2 || 1));
+      hx = p2.sx + (p3.sx - p2.sx) * r;
+      hy = p2.sy + (p3.sy - p2.sy) * r;
+      ctx.lineTo(p2.sx, p2.sy);
+      ctx.lineTo(hx, hy);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (progress > 0.42 && progress < 0.72) {
+      draw3DCircle(ctx, pts[1][0], pts[1][1], pts[1][2], 14, 14, 'x', 20, cam, 'rgba(255,186,99,0.75)', null, 2);
+    }
+    if (progress > 0.88) {
+      draw3DCircle(ctx, pts[2][0], pts[2][1], pts[2][2], 12, 12, 'x', 20, cam, '#ffba63', 'rgba(255,186,99,0.28)', 2);
+    }
+
+    ctx.shadowBlur = 0;
+    ctx.font = '700 11px "Cascadia Mono", Consolas, monospace';
+    ctx.fillStyle = '#ffba63';
+    ctx.textAlign = 'center';
+    if (progress < 0.45) {
+      ctx.fillText('1. Leaves object tip', p1.sx + 48, p1.sy - 16);
+    } else if (progress < 0.85) {
+      ctx.fillText(kind === 'pin' ? '2. Crosses 3D aperture' : '2. Refracts in 3D lens', p2.sx, p2.sy - 20);
+    } else {
+      ctx.fillText('3. Lands at inverted bottom', p3.sx - 28, Math.min(p3.sy + 20, maxLabelY));
+    }
+    ctx.restore();
+  }
+
+  function draw3DChamber(ctx, opts) {
+    const { kind, cam, maxLabelY = 340, timeMs = 0 } = opts;
+    const flicker = getFlameFlicker(timeMs);
+    const objX = -labState.dist * 0.86; // -133 .. -254
+    const dO = -objX;
+    const yBase = 42;
+    const yTop = -labState.height;
+
+    // Optical axis line
+    draw3DPolyline(ctx, [[objX - 24, 0, 0], [268, 0, 0]], cam, 'rgba(158,181,176,0.2)', 1, [4, 5]);
+
+    if (kind === 'pin') {
+      const scrX = 235;
+      const dI = scrX;
+      const mag = dI / dO;
+      const halfH = 98;
+      const halfZ = 76;
+      const apR = Math.max(2, labState.aperture * 0.65);
+
+      // Floor 3D grid inside darkroom box
+      for (let gx = 0; gx <= scrX; gx += 47) {
+        draw3DPolyline(ctx, [[gx, halfH, -halfZ], [gx, halfH, halfZ]], cam, 'rgba(124,228,218,0.1)', 1);
+      }
+      for (let gz = -halfZ; gz <= halfZ; gz += 38) {
+        draw3DPolyline(ctx, [[0, halfH, gz], [scrX, halfH, gz]], cam, 'rgba(124,228,218,0.1)', 1);
+      }
+
+      // Depth-sorted side wall (back panel first)
+      const backZ = cam.yaw >= 0 ? -halfZ : halfZ;
+      const frontZ = -backZ;
+      draw3DPolygon(ctx, [[0, -halfH, backZ], [scrX, -halfH, backZ], [scrX, halfH, backZ], [0, halfH, backZ]], cam, 'rgba(21,41,47,0.48)', 'rgba(124,228,218,0.24)', 1.1);
+      draw3DPolygon(ctx, [[0, halfH, -halfZ], [scrX, halfH, -halfZ], [scrX, halfH, halfZ], [0, halfH, halfZ]], cam, 'rgba(10,20,24,0.44)', 'rgba(124,228,218,0.22)', 1.1);
+      draw3DPolygon(ctx, [[0, -halfH, -halfZ], [scrX, -halfH, -halfZ], [scrX, -halfH, halfZ], [0, -halfH, halfZ]], cam, 'rgba(21,41,47,0.22)', 'rgba(124,228,218,0.18)', 1);
+
+      // Rear projection screen (at x = scrX)
+      draw3DPolygon(ctx, [[scrX, -halfH, -halfZ], [scrX, -halfH, halfZ], [scrX, halfH, halfZ], [scrX, halfH, -halfZ]], cam, 'rgba(124,228,218,0.1)', '#7ce4da', 2.2);
+
+      // Build 8-ray 3D volumetric cones through circular pinhole rim
+      const segs = 8;
+      const clampY = y => Math.max(-halfH + 10, Math.min(halfH - 10, y));
+      const clampZ = z => Math.max(-halfZ + 8, Math.min(halfZ - 8, z));
+      const yTopImg = clampY(-yTop * mag);
+      const yBotImg = clampY(-yBase * mag);
+      const pTopObj = project3D(objX, yTop, 0, cam);
+      const pBotObj = project3D(objX, yBase, 0, cam);
+      const pTopImg = project3D(scrX, yTopImg, 0, cam);
+      const pBotImg = project3D(scrX, yBotImg, 0, cam);
+
+      const amberEnds = [], cyanEnds = [], rimPts = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const ry = apR * Math.sin(a), rz = apR * Math.cos(a);
+        rimPts.push([0, ry, rz]);
+        amberEnds.push([scrX, clampY(ry + (ry - yTop) * mag), clampZ(rz * (1 + mag))]);
+        cyanEnds.push([scrX, clampY(ry + (ry - yBase) * mag), clampZ(rz * (1 + mag))]);
+      }
+
+      // Additive Tyndall volumetric cone faces & crisp ray edges
+      for (let i = 0; i < segs; i++) {
+        const j = (i + 1) % segs;
+        drawAdditiveVolumetricQuad(ctx, [[objX, yBase, 0], rimPts[i], rimPts[j]], cam, pBotObj, pBotImg, 'rgba(124,228,218,0.1)', 'rgba(124,228,218,0.05)', 'rgba(124,228,218,0.08)');
+        drawAdditiveVolumetricQuad(ctx, [rimPts[i], cyanEnds[i], cyanEnds[j], rimPts[j]], cam, pBotObj, pBotImg, 'rgba(124,228,218,0.09)', 'rgba(124,228,218,0.04)', 'rgba(124,228,218,0.09)');
+        drawAdditiveVolumetricQuad(ctx, [[objX, yTop, 0], rimPts[i], rimPts[j]], cam, pTopObj, pTopImg, 'rgba(255,186,99,0.16)', 'rgba(255,165,70,0.07)', 'rgba(255,190,110,0.1)');
+        drawAdditiveVolumetricQuad(ctx, [rimPts[i], amberEnds[i], amberEnds[j], rimPts[j]], cam, pTopObj, pTopImg, 'rgba(255,186,99,0.12)', 'rgba(255,160,65,0.06)', 'rgba(255,205,132,0.12)');
+
+        draw3DPolyline(ctx, [[objX, yBase, 0], rimPts[i], cyanEnds[i]], cam, 'rgba(124,228,218,0.32)', 1.1);
+        draw3DPolyline(ctx, [[objX, yTop, 0], rimPts[i], amberEnds[i]], cam, 'rgba(255,186,99,0.38)', 1.2);
+      }
+
+      drawDustMotes(ctx, cam, 18, scrX - 18, 48, 38, timeMs);
+
+      // Central principal rays
+      draw3DPolyline(ctx, [[objX, yBase, 0], [0, 0, 0], [scrX, yBotImg, 0]], cam, '#7ce4da', 2.1);
+      draw3DPolyline(ctx, [[objX, yTop, 0], [0, 0, 0], [scrX, yTopImg, 0]], cam, 'rgba(255,186,99,0.9)', 2.4);
+
+      // 3D caustic glow / blur disc on rear screen + realistic inverted candle projection
+      const blurR = apR * (1 + mag);
+      if (blurR > 3.5) {
+        draw3DCircle(ctx, scrX, yTopImg, 0, Math.min(28, blurR), Math.min(28, blurR), 'x', 20, cam, 'rgba(255,186,99,0.72)', 'rgba(255,186,99,0.2)', 1.4);
+      } else {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const cg = ctx.createRadialGradient(pTopImg.sx, pTopImg.sy, 1, pTopImg.sx, pTopImg.sy, 22);
+        cg.addColorStop(0, 'rgba(255,220,145,0.45)');
+        cg.addColorStop(1, 'rgba(255,170,70,0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(pTopImg.sx, pTopImg.sy, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      const pinBright = 0.56 + (labState.aperture / 34) * 0.44;
+      drawProjectedCandle3D(ctx, pBotImg, pTopImg, Math.max(0.45, pTopImg.scale), Math.max(0, blurR - 3.5), pinBright, flicker);
+
+      // Front barrier plate with warm chiaroscuro light spill + 3D aperture ring
+      draw3DPolygon(ctx, [[0, -halfH, -halfZ], [0, -halfH, halfZ], [0, halfH, halfZ], [0, halfH, -halfZ]], cam, 'rgba(28,48,54,0.4)', '#8fa8a4', 1.9);
+      const pAp = project3D(0, 0, 0, cam);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const spill = ctx.createRadialGradient(pAp.sx, pAp.sy, 2, pAp.sx, pAp.sy, 58 * pAp.scale);
+      spill.addColorStop(0, 'rgba(255,190,105,0.22)');
+      spill.addColorStop(1, 'rgba(255,160,60,0)');
+      ctx.fillStyle = spill;
+      ctx.beginPath();
+      ctx.arc(pAp.sx, pAp.sy, 58 * pAp.scale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      draw3DCircle(ctx, 0, 0, 0, apR + 1.5, apR + 1.5, 'x', 24, cam, '#ffba63', 'rgba(255,186,99,0.24)', 2.1);
+
+      // Front transparent box outline
+      draw3DPolygon(ctx, [[0, -halfH, frontZ], [scrX, -halfH, frontZ], [scrX, halfH, frontZ], [0, halfH, frontZ]], cam, null, 'rgba(124,228,218,0.24)', 1.1);
+
+      if (traceAnim.active || traceAnim.progress > 0) {
+        draw3DTraceBeam(ctx, [[objX, yTop, 0], [0, 0, 0], [scrX, yTopImg, 0]], traceAnim.progress, cam, 'pin', maxLabelY);
+      }
+
+      draw3DCandle(ctx, objX, yBase, yTop, cam, 1, 1, timeMs);
+      draw3DLabel(ctx, 'OBJECT', objX, halfH + 14, 0, cam, '#9eb5b0');
+      draw3DLabel(ctx, 'PINHOLE', 0, -halfH - 12, 0, cam, '#ffba63');
+      draw3DLabel(ctx, 'SCREEN', scrX, -halfH - 12, 0, cam, '#7ce4da');
+    } else {
+      // 3D Spherical Eyeball centered at (112, 0, 0) with radius R = 132 (rear retina apex at x = 244)
+      const cxSp = 112, R = 132;
+      const lensR = 36;
+      const xFocus = 244 + labState.focus * 2.15;
+      const dFocus = xFocus;
+
+      function getEyeRibs() {
+        const ribs = [];
+        for (let m = 0; m < 8; m++) {
+          const phi = (m / 8) * Math.PI * 2;
+          const pts = [];
+          for (let s = 0; s <= 14; s++) {
+            const theta = 0.56 + (s / 14) * (Math.PI - 0.56);
+            const x = cxSp - R * Math.cos(theta);
+            const rSin = R * Math.sin(theta);
+            pts.push([x, rSin * Math.sin(phi), rSin * Math.cos(phi)]);
+          }
+          const mid = project3D(pts[7][0], pts[7][1], pts[7][2], cam);
+          ribs.push({ pts, depth: mid.depth });
+        }
+        return ribs.sort((a, b) => b.depth - a.depth);
+      }
+
+      const ribs = getEyeRibs();
+      ribs.filter(r => r.depth > 0).forEach(r => {
+        draw3DPolyline(ctx, r.pts, cam, 'rgba(143,163,158,0.28)', 1.2);
+      });
+
+      // Latitude rings (front cornea rim + mid equator + glowing retina bowl rings)
+      draw3DCircle(ctx, cxSp, 0, 0, R, R, 'x', 32, cam, 'rgba(124,228,218,0.28)', 'rgba(16,36,42,0.25)', 1.2);
+      draw3DCircle(ctx, 180, 0, 0, Math.sqrt(R * R - (180 - cxSp) ** 2), Math.sqrt(R * R - (180 - cxSp) ** 2), 'x', 28, cam, 'rgba(124,228,218,0.45)', 'rgba(124,228,218,0.06)', 1.5);
+      draw3DCircle(ctx, 218, 0, 0, Math.sqrt(R * R - (218 - cxSp) ** 2), Math.sqrt(R * R - (218 - cxSp) ** 2), 'x', 24, cam, 'rgba(124,228,218,0.68)', 'rgba(124,228,218,0.09)', 1.8);
+
+      // Compute 3D refracted rays across 8 lens rim points
+      const segs = 8;
+      const yFocusTop = -yTop * (dFocus / dO);
+      const yFocusBot = -yBase * (dFocus / dO);
+      const amberHits = [], cyanHits = [], lensRim = [];
+
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const pLens = [0, lensR * Math.sin(a), lensR * Math.cos(a)];
+        lensRim.push(pLens);
+        amberHits.push(intersectRaySphere(pLens, [xFocus, yFocusTop, 0], [cxSp, 0, 0], R));
+        cyanHits.push(intersectRaySphere(pLens, [xFocus, yFocusBot, 0], [cxSp, 0, 0], R));
+      }
+      const centerAmberHit = intersectRaySphere([0, 0, 0], [xFocus, yFocusTop, 0], [cxSp, 0, 0], R);
+      const centerCyanHit = intersectRaySphere([0, 0, 0], [xFocus, yFocusBot, 0], [cxSp, 0, 0], R);
+
+      const pTopObj = project3D(objX, yTop, 0, cam);
+      const pBotObj = project3D(objX, yBase, 0, cam);
+      const pRetTop = project3D(centerAmberHit[0], centerAmberHit[1], centerAmberHit[2], cam);
+      const pRetBot = project3D(centerCyanHit[0], centerCyanHit[1], centerCyanHit[2], cam);
+
+      // Additive Tyndall volumetric cones through eye lens onto curved retina
+      for (let i = 0; i < segs; i++) {
+        const j = (i + 1) % segs;
+        drawAdditiveVolumetricQuad(ctx, [[objX, yBase, 0], lensRim[i], lensRim[j]], cam, pBotObj, pRetBot, 'rgba(124,228,218,0.09)', 'rgba(124,228,218,0.04)', 'rgba(124,228,218,0.08)');
+        drawAdditiveVolumetricQuad(ctx, [lensRim[i], cyanHits[i], cyanHits[j], lensRim[j]], cam, pBotObj, pRetBot, 'rgba(124,228,218,0.09)', 'rgba(124,228,218,0.04)', 'rgba(124,228,218,0.11)');
+        drawAdditiveVolumetricQuad(ctx, [[objX, yTop, 0], lensRim[i], lensRim[j]], cam, pTopObj, pRetTop, 'rgba(255,186,99,0.15)', 'rgba(255,165,70,0.07)', 'rgba(255,190,110,0.1)');
+        drawAdditiveVolumetricQuad(ctx, [lensRim[i], amberHits[i], amberHits[j], lensRim[j]], cam, pTopObj, pRetTop, 'rgba(255,186,99,0.13)', 'rgba(255,165,70,0.06)', 'rgba(255,210,140,0.14)');
+
+        draw3DPolyline(ctx, [[objX, yBase, 0], lensRim[i], cyanHits[i]], cam, 'rgba(124,228,218,0.3)', 1.1);
+        draw3DPolyline(ctx, [[objX, yTop, 0], lensRim[i], amberHits[i]], cam, 'rgba(255,186,99,0.38)', 1.2);
+      }
+
+      drawDustMotes(ctx, cam, 22, 222, 46, 36, timeMs);
+
+      // Central rays
+      draw3DPolyline(ctx, [[objX, yBase, 0], [0, 0, 0], centerCyanHit], cam, '#7ce4da', 2.1);
+      draw3DPolyline(ctx, [[objX, yTop, 0], [0, 0, 0], centerAmberHit], cam, 'rgba(255,186,99,0.9)', 2.4);
+
+      // Retinal blur ring or crisp caustic focal glow + realistic inverted candle
+      const blurSpread = Math.hypot(amberHits[0][1] - amberHits[4][1], amberHits[0][2] - amberHits[4][2]) * 0.5;
+      if (blurSpread > 3.5) {
+        draw3DCircle(ctx, centerAmberHit[0], centerAmberHit[1], centerAmberHit[2], Math.min(26, blurSpread), Math.min(26, blurSpread), 'x', 20, cam, 'rgba(255,186,99,0.8)', 'rgba(255,186,99,0.2)', 1.5);
+      } else {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const cg = ctx.createRadialGradient(pRetTop.sx, pRetTop.sy, 1, pRetTop.sx, pRetTop.sy, 24);
+        cg.addColorStop(0, 'rgba(255,226,156,0.52)');
+        cg.addColorStop(1, 'rgba(255,170,70,0)');
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(pRetTop.sx, pRetTop.sy, 24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      drawProjectedCandle3D(ctx, pRetBot, pRetTop, Math.max(0.45, pRetTop.scale), Math.max(0, blurSpread - 2.5), 0.96, flicker);
+
+      // 3D Crystalline lens with subtle Fresnel glass reflection
+      draw3DCircle(ctx, 0, 0, 0, lensR, lensR, 'x', 28, cam, '#a8ebe4', 'rgba(124,228,218,0.16)', 2.2);
+      draw3DCircle(ctx, -6, 0, 0, lensR * 0.65, lensR * 0.65, 'x', 20, cam, 'rgba(255,235,195,0.34)', null, 1.1);
+      draw3DCircle(ctx, 6, 0, 0, lensR * 0.65, lensR * 0.65, 'x', 20, cam, 'rgba(255,255,255,0.25)', null, 1.1);
+
+      const pLensCenter = project3D(0, 0, 0, cam);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const lensSheen = ctx.createRadialGradient(pLensCenter.sx - 6, pLensCenter.sy - 8, 1, pLensCenter.sx, pLensCenter.sy, 34 * pLensCenter.scale);
+      lensSheen.addColorStop(0, 'rgba(255,232,188,0.22)');
+      lensSheen.addColorStop(1, 'rgba(124,228,218,0)');
+      ctx.fillStyle = lensSheen;
+      ctx.beginPath();
+      ctx.arc(pLensCenter.sx, pLensCenter.sy, 34 * pLensCenter.scale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Front pupil outer frame
+      const rPupilRim = Math.sqrt(R * R - cxSp * cxSp);
+      draw3DCircle(ctx, 0, 0, 0, rPupilRim, rPupilRim, 'x', 30, cam, '#8fa8a4', null, 1.8);
+
+      // Draw front eyeball ribs over interior
+      ribs.filter(r => r.depth <= 0).forEach(r => {
+        draw3DPolyline(ctx, r.pts, cam, 'rgba(143,163,158,0.52)', 1.35);
+      });
+
+      if (traceAnim.active || traceAnim.progress > 0) {
+        draw3DTraceBeam(ctx, [[objX, yTop, 0], [0, 0, 0], centerAmberHit], traceAnim.progress, cam, 'eye', maxLabelY);
+      }
+
+      draw3DCandle(ctx, objX, yBase, yTop, cam, 1, 1, timeMs);
+      draw3DLabel(ctx, 'OBJECT', objX, 112, 0, cam, '#9eb5b0');
+      draw3DLabel(ctx, 'EYE LENS', 0, -112, 0, cam, '#ffba63');
+      draw3DLabel(ctx, 'CURVED RETINA', 238, -112, 0, cam, '#7ce4da');
+    }
+  }
+
+  function drawInvertedPreview(ctx, xCenter, yCenter, boxH, scale, blurPx, brightness, label, flicker) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(8, yCenter - boxH / 2 + 4, 204, boxH - 8);
+    ctx.clip();
+
+    if (label) {
+      ctx.fillStyle = '#9eb5b0';
+      ctx.font = '600 10px "Cascadia Mono", Consolas, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, 14, yCenter - boxH / 2 + 17);
+    }
+
+    const imgTopY = yCenter - 30 * scale;
+    const imgBotY = yCenter + (labState.height * 0.72) * scale;
+    const alpha = Math.max(0.32, Math.min(1, brightness));
+
+    if (blurPx > 0.4 && 'filter' in ctx) {
+      ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
+    }
+    ctx.globalAlpha = alpha;
+
+    // Inverted beeswax pillar with warm subsurface glow toward inverted flame base
+    const wickY = imgBotY - 12 * scale;
+    const waxGrad = ctx.createLinearGradient(xCenter, imgTopY, xCenter, wickY);
+    waxGrad.addColorStop(0, '#c2b399');
+    waxGrad.addColorStop(0.55, '#f2e4c7');
+    waxGrad.addColorStop(1, '#ffb559');
+    ctx.strokeStyle = waxGrad;
+    ctx.lineWidth = Math.max(4.5, 8.2 * scale);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(xCenter, imgTopY);
+    ctx.lineTo(xCenter, wickY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#7ce4da';
+    ctx.beginPath();
+    ctx.arc(xCenter, imgTopY, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    drawRealisticFlame2D(ctx, xCenter, imgBotY, Math.max(0.55, scale * 0.92), true, flicker, alpha);
+
+    ctx.restore();
+  }
+
+  function drawPreviewCanvas(timeMs) {
+    const w = 220, h = 210;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (previewCanvas.width !== w * dpr) {
+      previewCanvas.width = w * dpr;
+      previewCanvas.height = h * dpr;
+    }
+    prevCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    prevCtx.clearRect(0, 0, w, h);
+
+    const flicker = getFlameFlicker(timeMs);
+    const mag = 235 / (labState.dist * 0.86);
+    const scale = Math.max(0.55, Math.min(1.15, mag * 0.62));
+    const pinBlur = (labState.aperture - 2) * 0.38;
+    const pinBright = 0.45 + (labState.aperture / 34) * 0.55;
+    const eyeBlur = Math.abs(labState.focus) * 0.28;
+
+    if (model === 'pin') {
+      drawInvertedPreview(prevCtx, 110, 105, 196, scale, pinBlur, pinBright, 'PINHOLE SCREEN', flicker);
+      telClarityEl.textContent = labState.aperture <= 7 ? 'Sharp (dim)' : (labState.aperture <= 16 ? 'Soft edge' : 'Blurred (bright)');
+    } else if (model === 'eye') {
+      drawInvertedPreview(prevCtx, 110, 105, 196, scale, eyeBlur, 0.96, 'CURVED RETINA', flicker);
+      telClarityEl.textContent = Math.abs(labState.focus) <= 3 ? 'Focused on retina' : (labState.focus < 0 ? 'Focus ahead (blur)' : 'Focus behind (blur)');
+    } else {
+      prevCtx.strokeStyle = '#2a464d';
+      prevCtx.lineWidth = 1;
+      prevCtx.beginPath();
+      prevCtx.moveTo(10, 105);
+      prevCtx.lineTo(210, 105);
+      prevCtx.stroke();
+      drawInvertedPreview(prevCtx, 110, 56, 94, scale * 0.68, pinBlur, pinBright, 'PINHOLE', flicker);
+      drawInvertedPreview(prevCtx, 110, 158, 94, scale * 0.68, eyeBlur, 0.96, 'EYE LENS', flicker);
+      telClarityEl.textContent = (labState.aperture <= 8 && Math.abs(labState.focus) <= 4) ? 'Both crisp' : 'Compare blur';
+    }
+
+    telOrientEl.textContent = 'Inverted';
+    telMagEl.textContent = `${mag.toFixed(2)}×`;
+  }
+
+  function resizeAndDrawLab(timeMs = performance.now()) {
+    const logicalH = getLogicalH();
+    const rect = labCanvas.getBoundingClientRect();
+    const displayW = rect.width > 40 ? rect.width : LOGICAL_W;
+    const displayH = displayW * (logicalH / LOGICAL_W);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const tw = Math.round(displayW * dpr);
+    const th = Math.round(displayH * dpr);
+    if (labCanvas.width !== tw || labCanvas.height !== th) {
+      labCanvas.width = tw;
+      labCanvas.height = th;
+    }
+    labCtx.setTransform((displayW * dpr) / LOGICAL_W, 0, 0, (displayH * dpr) / logicalH, 0, 0);
+    labCtx.clearRect(0, 0, LOGICAL_W, logicalH);
+
+    const baseCam = {
+      yaw: labCam.yaw,
+      pitch: labCam.pitch,
+      cx: 386,
+      pivotX: 10,
+      pivotY: 0,
+      fov: 760
+    };
+
+    if (model === 'pin' || model === 'eye') {
+      draw3DChamber(labCtx, {
+        kind: model,
+        cam: { ...baseCam, cy: 176, zoom: 1.0 },
+        maxLabelY: 342,
+        timeMs
+      });
+    } else {
+      draw3DChamber(labCtx, {
+        kind: 'pin',
+        cam: { ...baseCam, cy: 112, zoom: 0.77 },
+        maxLabelY: 215,
+        timeMs
+      });
+      labCtx.save();
+      labCtx.strokeStyle = '#2a464d';
+      labCtx.lineWidth = 1.5;
+      labCtx.beginPath();
+      labCtx.moveTo(18, 228);
+      labCtx.lineTo(LOGICAL_W - 18, 228);
+      labCtx.stroke();
+      labCtx.restore();
+      draw3DChamber(labCtx, {
+        kind: 'eye',
+        cam: { ...baseCam, cy: 344, zoom: 0.77 },
+        maxLabelY: 452,
+        timeMs
+      });
+    }
+
+    const degY = Math.round((labCam.yaw * 180) / Math.PI);
+    const degP = Math.round((labCam.pitch * 180) / Math.PI);
+    camReadout.textContent = `Yaw ${degY >= 0 ? '+' + degY : degY}° · Pitch ${degP >= 0 ? '+' + degP : degP}°`;
+    drawPreviewCanvas(timeMs);
+  }
+
+  function ensureLabLoop() {
+    if (labLoopId !== null) return;
+    function frame(now) {
+      let needMore = (step === 3 && !reducedMotion.matches);
+      if (labCam.autoOrbit && !isOrbitingLab && !reducedMotion.matches) {
+        labCam.orbitPhase += 0.014;
+        labCam.targetYaw = Math.sin(labCam.orbitPhase) * 0.78;
+        labCam.targetPitch = 0.22 + Math.cos(labCam.orbitPhase * 0.7) * 0.08;
+        needMore = true;
+      }
+
+      const dy = labCam.targetYaw - labCam.yaw;
+      const dp = labCam.targetPitch - labCam.pitch;
+      if (Math.abs(dy) > 0.002 || Math.abs(dp) > 0.002) {
+        labCam.yaw += dy * 0.16;
+        labCam.pitch += dp * 0.16;
+        needMore = true;
+      } else {
+        labCam.yaw = labCam.targetYaw;
+        labCam.pitch = labCam.targetPitch;
+      }
+
+      if (traceAnim.active) {
+        const t = Math.min(1, (now - traceAnim.startTime) / 1150);
+        traceAnim.progress = t;
+        if (t < 1) {
+          needMore = true;
+        } else {
+          traceAnim.active = false;
+          resultEl.textContent = getTraceResultText();
+        }
+      }
+
+      if (step === 3) resizeAndDrawLab(now);
+
+      if (needMore && step === 3) {
+        labLoopId = requestAnimationFrame(frame);
+      } else {
+        labLoopId = null;
+      }
+    }
+    labLoopId = requestAnimationFrame(frame);
+  }
+
+  function getTraceResultText() {
+    if (model === 'pin') return 'The amber ray passes through the 3D pinhole and reaches the bottom of the screen.';
+    if (model === 'eye') return 'The amber ray refracts through the 3D lens and reaches the bottom of the curved retinal image.';
+    return 'In both 3D setups, the amber ray crosses and forms an inverted point at the bottom.';
+  }
+
+  function runTrace() {
+    traceAnim.active = false;
+    traceAnim.progress = 0;
+    resultEl.textContent = '';
+    if (reducedMotion.matches) {
+      traceAnim.progress = 1;
+      resizeAndDrawLab();
+      resultEl.textContent = getTraceResultText();
+      return;
+    }
+    traceAnim = { active: true, progress: 0.01, startTime: performance.now() };
+    ensureLabLoop();
+  }
+
+  function applyCamPreset(name) {
+    labCam.autoOrbit = false;
+    autoOrbitBtn.setAttribute('aria-pressed', 'false');
+    camButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === name)));
+    if (name === 'iso') {
+      labCam.targetYaw = -0.46;
+      labCam.targetPitch = 0.26;
+    } else if (name === 'side') {
+      labCam.targetYaw = 0;
+      labCam.targetPitch = 0;
+    } else if (name === 'behind') {
+      labCam.targetYaw = 0.72;
+      labCam.targetPitch = 0.22;
+    }
+    if (reducedMotion.matches) {
+      labCam.yaw = labCam.targetYaw;
+      labCam.pitch = labCam.targetPitch;
+      resizeAndDrawLab();
+    } else {
+      ensureLabLoop();
+    }
+  }
+
+  camButtons.forEach(btn => btn.addEventListener('click', () => applyCamPreset(btn.dataset.cam)));
+  autoOrbitBtn.addEventListener('click', () => {
+    labCam.autoOrbit = !labCam.autoOrbit;
+    autoOrbitBtn.setAttribute('aria-pressed', String(labCam.autoOrbit));
+    if (labCam.autoOrbit) {
+      camButtons.forEach(b => b.setAttribute('aria-pressed', 'false'));
+      labCam.orbitPhase = Math.asin(Math.max(-0.98, Math.min(0.98, labCam.yaw / 0.78)));
+      ensureLabLoop();
+    }
+  });
+
+  labCanvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    isOrbitingLab = true;
+    labCam.autoOrbit = false;
+    autoOrbitBtn.setAttribute('aria-pressed', 'false');
+    camButtons.forEach(b => b.setAttribute('aria-pressed', 'false'));
+    labLastPt = { x: e.clientX, y: e.clientY };
+    labCanvas.classList.add('dragging');
+    labCanvas.setPointerCapture(e.pointerId);
+  });
+  labCanvas.addEventListener('pointermove', e => {
+    if (!isOrbitingLab || !labLastPt) return;
+    const dx = e.clientX - labLastPt.x;
+    const dy = e.clientY - labLastPt.y;
+    labLastPt = { x: e.clientX, y: e.clientY };
+    labCam.targetYaw = Math.max(-1.35, Math.min(1.35, labCam.targetYaw + dx * 0.008));
+    labCam.targetPitch = Math.max(-0.62, Math.min(0.68, labCam.targetPitch + dy * 0.006));
+    if (reducedMotion.matches) {
+      labCam.yaw = labCam.targetYaw;
+      labCam.pitch = labCam.targetPitch;
+      resizeAndDrawLab();
+    } else {
+      ensureLabLoop();
+    }
+  });
+  function endLabOrbit(e) {
+    if (!isOrbitingLab) return;
+    isOrbitingLab = false;
+    labCanvas.classList.remove('dragging');
+    if (labCanvas.hasPointerCapture(e.pointerId)) labCanvas.releasePointerCapture(e.pointerId);
+  }
+  labCanvas.addEventListener('pointerup', endLabOrbit);
+  labCanvas.addEventListener('pointercancel', endLabOrbit);
+
+  modeButtons.forEach(btn => btn.addEventListener('click', () => {
+    if (model === btn.dataset.model) return;
+    traceAnim.active = false;
+    traceAnim.progress = 0;
+    model = btn.dataset.model;
+    modeButtons.forEach(other => other.setAttribute('aria-pressed', String(other === btn)));
+    resultEl.textContent = 'Mode switched. Drag to orbit in 3D or click "Trace the amber ray".';
+    syncLabUI();
+    resizeAndDrawLab();
+  }));
+
+  traceBtn.addEventListener('click', runTrace);
+
+  resetBtn.addEventListener('click', () => {
+    traceAnim.active = false;
+    traceAnim.progress = 0;
+    labState.dist = 220;
+    labState.height = 52;
+    labState.aperture = 4;
+    labState.focus = 0;
+    ctrlDist.value = 220;
+    ctrlHeight.value = 52;
+    ctrlAperture.value = 4;
+    ctrlFocus.value = 0;
+    applyCamPreset('iso');
+    resultEl.textContent = '3D optical bench reset to default perspective and focus.';
+    syncLabUI();
+    resizeAndDrawLab();
+  });
+
+  [
+    [ctrlDist, 'dist'],
+    [ctrlHeight, 'height'],
+    [ctrlAperture, 'aperture'],
+    [ctrlFocus, 'focus']
+  ].forEach(([input, key]) => {
+    input.addEventListener('input', () => {
+      labState[key] = Number(input.value);
+      syncLabUI();
+      resizeAndDrawLab();
+    });
+  });
+
+  // Philosophy x Technology Boundary Switch
+  const boundaryBtns = [...document.querySelectorAll('[data-boundary]')];
+  const boundaryCopy = document.getElementById('boundary-copy');
+  boundaryBtns.forEach(btn => btn.addEventListener('click', () => {
+    boundaryBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    if (btn.dataset.boundary === 'tech') {
+      boundaryCopy.innerHTML = '<strong>Technological model:</strong> Ray geometry and lens refraction explain why a crisp, inverted physical picture forms on the retina — turning image formation into an experimental prediction later tested by Scheiner and Descartes <a class="citation" href="#dupre">[3]</a> <a class="citation" href="#baker">[4]</a>.';
+    } else {
+      boundaryCopy.innerHTML = '<strong>Philosophical boundary:</strong> Optics stops at the retinal screen. How an upside-down physical pattern becomes a unified, upright conscious perception remains a question for philosophy of mind and epistemology <a class="citation" href="#course">[6]</a>.';
+    }
+  }));
+
+  /* ---------- 8. Mutual Learning Spotlight ---------- */
+  const mlCards = [...document.querySelectorAll('.ml-card')];
+  const mlSpotlight = document.getElementById('ml-spotlight');
+  const mlNotes = [
+    '<strong>Evidence spotlight (Active selection):</strong> Translation around 1200 was not imposed; Latin European scholars actively copied, commented on, and reorganized <cite>De aspectibus</cite> across university optical treatises such as Witelo’s <cite>Perspectiva</cite> <a class="citation" href="#survey">[2]</a> <a class="citation" href="#silk-road">[7]</a>.',
+    '<strong>Evidence spotlight (Adaptation):</strong> Rather than copying medieval texts passively, Kepler transformed inherited incoming-ray geometry by testing glass lenses in a darkened room in Dresden and mapping the optical projection onto the retina <a class="citation" href="#dupre">[3]</a>.',
+    '<strong>Evidence spotlight (Lasting integration):</strong> The camera-obscura eye model reshaped European anatomy and optics: Scheiner (1619) extended retinal ray studies and Descartes (1637) described observing the inverted image directly in a prepared eye <a class="citation" href="#baker">[4]</a>.'
+  ];
+  mlCards.forEach(card => card.addEventListener('click', () => {
+    const idx = Number(card.dataset.ml);
+    mlCards.forEach(c => c.setAttribute('aria-pressed', String(c === card)));
+    mlSpotlight.innerHTML = mlNotes[idx];
+  }));
+
+  /* ---------- 9. Source Flash on Citation Click ---------- */
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a.citation');
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.classList.remove('flash');
+    void target.offsetWidth;
+    target.classList.add('flash');
+    setTimeout(() => target.classList.remove('flash'), 1600);
+  });
+
+  window.addEventListener('resize', () => {
+    if (step === 3) resizeAndDrawLab();
+  });
+
+  // Initialize
+  syncLabUI();
+  select(0, false, false);
+  readAddress();
+})();
+</script>
+</body>
+</html>
